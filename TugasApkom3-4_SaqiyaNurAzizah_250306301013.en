@@ -1,0 +1,290 @@
+% Nama : Saqiya Nur Azizah
+%
+% Kelas : Matematika F
+%
+% NIM : 250630103
+%
+% Penggunaan Software EMT untuk Aljabar
+%
+% * Dasar-dasar EMT
+%
+% * Baris perintah
+%
+% Satu baris perintah Euler terdiri dari satu atau beberapa perintah yang diakhiri titik koma (;) atau koma (,).
+% Titik koma mencegah hasil dicetak. Tanda % menyatakan hasil perhitungan terakhir, dan ekspresi ditulis dalam
+% bentuk satu baris dengan tanda kurung yang tepat.
+>r:=2; h:=4; pi*r^2*h/3 // 16.7551608191
+>E^2*(1/(3+4*log(0.6))+1/7) // 8.77908249441
+>2^3^4, (2^3)^4, 2^(3^4) // 2^3^4 sama dengan 2^(3^4)
+% Konstanta e ditulis E, bilangan pi ditulis pi, fungsi akar adalah sqrt(x), dan ln(x) sama dengan log(x). Sudut
+% dapat ditulis dalam derajat, misalnya sin(30°) = 0.5.
+%
+% * Ekspresi simbolik dengan Maxima
+%
+% Ekspresi yang diawali tanda & dihitung secara simbolik oleh Maxima, sedangkan tanda $ menampilkannya dengan
+% format LaTeX. Pemberian nilai simbolik memakai &=, nilai numerik memakai :=, dan substitusi memakai kata with.
+>$&6*x^(-3)*y^5*-7*x^2*y^(-9) // -42/(x y^4)
+>$&expand((6*x^(-3)+y^5)*(-7*x^2-y^(-9)))
+>$&factor(diff(fx,x)) // diff: turunan, factor: faktor
+>$&binomial(x,3) with x=10 // 120
+% * Uraian Materi: Bentuk Aljabar
+%
+% Bentuk aljabar adalah ekspresi yang memuat variabel, konstanta, dan operasi hitung. Operasi utama adalah
+% menjabarkan (expand), menyederhanakan (ratsimp), dan memfaktorkan (factor). Sifat-sifat pangkat bulat yang
+% dipakai:
+%
+% -   aᵐ ⋅ aⁿ = aᵐ⁺ⁿ dan aᵐ/aⁿ = aᵐ⁻ⁿ
+%
+% -   (aᵐ)ⁿ = aᵐⁿ dan a⁻ⁿ = 1/aⁿ
+%
+% -   a⁰ = 1 untuk a ≠ 0
+%
+% -   (a+b)² = a² + 2ab + b² dan (a−b)(a+b) = a² − b²
+%
+% -   a³ ± b³ = (a±b)(a²∓ab+b²)
+%
+% Strategi pemfaktoran: (A) keluarkan faktor persekutuan terbesar lebih dahulu; (B) lihat banyak suku: dua suku
+% (selisih kuadrat atau jumlah/selisih kubus), tiga suku (kuadrat sempurna atau trinomial), empat suku atau
+% lebih (pengelompokan); (C) faktorkan sampai tuntas.
+>$&expand((a+b)^2), $&factor(a^2-b^2), $&factor(a^3+b^3)
+>$&factor(x^4-1) // (x-1)(x+1)(x^2+1)
+% * Fungsi dan Grafiknya
+%
+% Fungsi dalam EMT didefinisikan dengan perintah function. Tanda := membuat fungsi numerik, &= membuat fungsi
+% simbolik, dan &&= membuat fungsi simbolik murni. Fungsi dapat diberi parameter default, misalnya function
+% f(x,a=1) := a*x^2.
+>function f(x) := x*sqrt(x^2+1)
+>function P(x,n) &= (2*x-1)^n; function Q(x,n) &= (x+2)^n;
+>$&expand(P(x,4)+Q(x,3)) // 16x^4-31x^3+30x^2+4x+9
+% Grafik digambar dengan plot2d. Empat grafik berikut dibuat dengan perintah EMT yang sepadan (gambar dibuat
+% terpisah dan dapat dibandingkan dengan keluaran EMT).
+>plot2d("x^2-2*x-3",-3,5):
+ %image% EMT4Aljabar-001.png
+% Parabola membuka ke atas karena koefisien x² positif. Titik potong sumbu x adalah akar dari (x − 3)(x + 1) =
+% 0, yaitu x = −1 dan x = 3, dan titik puncaknya (1, −4).
+>plot2d("x^3-x",-2,2):
+ %image% EMT4Aljabar-002.png
+% Fungsi memotong sumbu x di −1, 0, dan 1 (faktor x(x − 1)(x + 1)) dan simetris terhadap titik asal karena f(−x)
+% = −f(x).
+>plot2d("x^2",-2,2); plot2d("x^3",-2,2,>add,color=red); plot2d("x^4",-2,2,>add,color=blue):
+ %image% EMT4Aljabar-003.png
+% Pangkat genap menghasilkan kurva simetris terhadap sumbu y dan tidak negatif, sedangkan pangkat ganjil
+% melewati titik asal dari bawah ke atas. Semua kurva berpotongan di x = −1, 0, dan 1.
+>plot2d("(x+3)/(x^2+1)",-6,6):
+ %image% EMT4Aljabar-004.png
+% Penyebut x² + 1 tidak pernah nol, sehingga fungsi terdefinisi untuk semua bilangan real. Untuk |x| besar nilai
+% fungsi mendekati 0, jadi sumbu x adalah asimtot datar.
+%
+% * Persamaan, Pertidaksamaan, dan Bilangan Kompleks
+%
+% * Menyelesaikan persamaan
+%
+% Perintah solve di Maxima menyelesaikan persamaan secara simbolik dan hasilnya berupa daftar penyelesaian.
+% Solve numerik di Euler memerlukan nilai awal, misalnya solve("x^2+x",1,y=4).
+%
+% --------------------------------------------------------------------------------------------------------------
+% --------------------
+% No   Soal                     Perintah EMT                        Hasil dan penjelasan
+% ---- ------------------------ -----------------------------------
+% ----------------------------------------------------------------
+% 1    x² + x = 4               >$&solve(x^2+x=4,x)                 x = (−1 ± √17)/2 ≈ 1,5616 dan −2,5616.
+%
+% 2    x + y = 3, x² + y² = 5   >$&solve([x+y=3,x^2+y^2=5],[x,y])   (x, y) = (2, 1) dan (1, 2); keduanya
+% memenuhi kedua persamaan.
+%
+% 3    ax² + bx + c = 0         >$&solve(a*x^2+b*x+c=0,x)           Rumus kuadrat x = (−b ± √(b² − 4ac))/(2a).
+% --------------------------------------------------------------------------------------------------------------
+% --------------------
+%
+% * Menyelesaikan pertidaksamaan
+%
+% Pertidaksamaan diselesaikan secara eksak dengan fungsi Maxima fourier_elim(), yang harus dimuat dengan
+% perintah >&load(fourier_elim).
+%
+% -------------------------------------------------------------------------------------
+% No   Soal              Perintah EMT                     Hasil dan penjelasan
+% ---- ----------------- -------------------------------- -----------------------------
+% 1    x² − 1 > 0        >$&fourier_elim([x^2-1>0],[x])   x < −1 atau x > 1.
+%
+% 2    x² − 1 < 0        >$&fourier_elim([x^2-1<0],[x])   −1 < x < 1.
+%
+% 3    x < 1 dan x > 1   >$&fourier_elim([x<1,x>1],[x])   Himpunan kosong (emptyset).
+% -------------------------------------------------------------------------------------
+%
+% * Bilangan kompleks
+%
+% Bilangan kompleks z = a + bi dengan i² = −1 ditulis dengan I di EMT. Fungsi re, im, conj, abs, dan arg memberi
+% bagian real, bagian imajiner, sekawan, modulus, dan argumen.
+%
+% --------------------------------------------------------------------------------------------------------------
+% --------------------------------
+% No    Soal                Perintah EMT                                      Hasil dan penjelasan
+% ----- ------------------- -------------------------------------------------
+% ------------------------------------------------------------------
+% 1     z = 3 + 4i          >z=3+4*I; re(z), im(z), conj(z), abs(z), arg(z)   re = 3, im = 4, sekawan 3 − 4i,
+% modulus 5, argumen ≈ 0,9273 rad.
+%
+% 2     (3 + 4i)(1 − 2i)    >(3+4*I)*(1-2*I)                                  11 − 2i, sebab 3 − 6i + 4i − 8i² =
+% 11 − 2i.
+%
+% 3     (3 + 4i)/(1 − 2i)   >$&rectform((3+4*I)/(1-2*I))                      −1 + 2i, dengan mengalikan
+% penyebut sekawan 1 + 2i.
+%
+% 4     x² + 2x + 5 = 0     >$&solve(x^2+2*x+5=0,x)                           x = −1 + 2i dan x = −1 − 2i
+% (diskriminan negatif).
+%
+% 5     (1 + i)⁸            >(1+I)^8                                          16, karena (1 + i)² = 2i sehingga
+% (2i)⁴ = 16.
+% --------------------------------------------------------------------------------------------------------------
+% --------------------------------
+%
+% * Matriks dan Vektor
+%
+% Matriks ditulis dengan kurung siku, elemen dipisah koma dan baris dipisah titik koma. Hasilkali matriks
+% memakai titik (.), sedangkan * dan ^ bekerja elemen demi elemen. Dengan A = [1,2;3,4] dan b = [3;4]:
+%
+% --------------------------------------------------------------------------------------------------------------
+% ----------------------------------
+% No   Soal                                       Perintah EMT                Hasil dan penjelasan
+% ---- ------------------------------------------ ---------------------------
+% --------------------------------------------------------------------
+% 1    A⁻¹                                        >inv(A)                     [−2, 1; 1,5, −0,5]; determinan A
+% adalah −2.
+%
+% 2    A · b                                      >A.b                        [11; 25].
+%
+% 3    Ax = b (b = [5;6])                         >A\b                        Untuk b = [5;6]: x = [−4; 4,5].
+%
+% 4    A · A                                      >A.A                        [7, 10; 15, 22]; berbeda dengan
+% A^2 yang memangkatkan tiap elemen.
+%
+% 5    det matriks simbolik [a,1,1;1,a,1;1,1,a]   >$&det(A), $&factor(%)      (a − 1)²(a + 2).
+%
+% 6    Nilai eigen [a,1;1,a]                      >$&eigenvalues([a,1;1,a])   a − 1 dan a + 1, masing-masing
+% berkelipatan 1.
+% --------------------------------------------------------------------------------------------------------------
+% ----------------------------------
+%
+% * Penerapan: Bunga Majemuk
+%
+% Modal K = 5000 dengan bunga 3% per tahun memiliki faktor pertumbuhan q = 1,03. Setelah n tahun nilainya K·qⁿ.
+% Bahasa matriks EMT dapat menghitung semua tahun sekaligus.
+>K=5000; q=1+3%; K*q^10 // 6719.58
+>K*q^(0:10) // nilai tahun ke-0 sampai 10
+% Jika tiap tahun ditarik 200, dana habis pada tahun ke-47 (sisa akhir −19,83). Agar dana habis tepat setelah 50
+% tahun diperlukan suku bunga sekitar 3,15% per tahun, dan agar habis setelah 20 tahun pada bunga 3% penarikan
+% tahunan harus sekitar 336,08. Rumus tertutupnya memakai deret geometri:
+%
+% Kₙ = qⁿK + R(qⁿ − 1)/(q − 1), dengan q = 1 + P/100.
+%
+% * Latihan R.2: Eksponen, Notasi Ilmiah, dan Urutan Operasi
+%
+% --------------------------------------------------------------------------------------------------------------
+% ----------------------------------------------------
+% No   Soal                                 Perintah EMT                        Hasil dan penjelasan
+% ---- ------------------------------------ -----------------------------------
+% ------------------------------------------------------------------------------------
+% 25   (6x⁻³y⁵)(−7x²y⁻⁹)                    >$&(6*x^(-3)*y^5)*(-7*x^2*y^(-9))   −42/(x y⁴). Koefisien 6·(−7) =
+% −42, pangkat x: −3 + 2 = −1, pangkat y: 5 − 9 = −4.
+%
+% 3    x⁻⁵ / y⁻⁴ (tanpa eksponen negatif)   >$&x^(-5)/y^(-4)                    y⁴/x⁵. Faktor berpangkat negatif
+% dipindah ke seberang garis pecahan.
+%
+% 51   16.500.000 (notasi ilmiah)           >16500000/10^7                      1,65 × 10⁷.
+%
+% 53   0,000000437                          >0.000000437*10^7                   4,37 × 10⁻⁷.
+%
+% 71   (4,2×10⁷)(3,2×10⁻²)                  >4.2e7*3.2e-2                       1.344.000 = 1,344 × 10⁶.
+%
+% 72   (8,3×10⁻¹⁵)(7,7×10⁴)                 >8.3e-15*7.7e4                      6,391 × 10⁻¹⁰.
+%
+% 75   (6,4×10⁻⁷)/(8,0×10⁶)                 >6.4e-7/8.0e6                       8 × 10⁻¹⁴.
+%
+% 77   (1,8×10⁻³)/(7,2×10⁻⁹)                >1.8e-3/7.2e-9                      2,5 × 10⁵.
+%
+% 87   5·3 + 8·3² + 4(6 − 2)                >5*3+8*3^2+4*(6-2)                  103. Urutan: kurung, pangkat,
+% kali, jumlah (15 + 72 + 16).
+%
+% 89   16 ÷ 4 · 4 ÷ 2 · 256                 >16/4*4/2*256                       2048. Kali dan bagi dikerjakan
+% dari kiri ke kanan.
+%
+% 93   $3225, 3,1%, semesteran, 4 tahun     >3225*(1+0.031/2)^(2*4)             $3.647,28 dengan A = P(1 +
+% r/n)^(nt).
+%
+% 94   $7550, 2,8%, semesteran, 5 tahun     >7550*(1+0.028/2)^(2*5)             $8.676,14.
+%
+% 95   $4100, 2,3%, triwulanan, 6 tahun     >4100*(1+0.023/4)^(4*6)             $4.704,84.
+% --------------------------------------------------------------------------------------------------------------
+% ----------------------------------------------------
+%
+% * Latihan R.3: Perkalian Polinomial
+%
+% -------------------------------------------------------------------------------------------------------
+% No   Soal                      Perintah EMT                         Hasil dan penjelasan
+% ---- ------------------------- ------------------------------------ -----------------------------------
+% 8a   (4x + 1)²                 >$&expand((4*x+1)^2)                 16x² + 8x + 1 (kuadrat binomial).
+%
+% 8b   (3y² − 2)²                >$&expand((3*y^2-2)^2)               9y⁴ − 12y² + 4.
+%
+% 8c   (x² + 3y)(x² − 3y)        >$&expand((x^2+3*y)*(x^2-3*y))       x⁴ − 9y² (selisih dua kuadrat).
+%
+% 17   (a − b)(2a³ − ab + 3b²)   >$&expand((a-b)*(2*a^3-a*b+3*b^2))   2a⁴ − 2a³b − a²b + 4ab² − 3b³.
+%
+% 18   (n + 1)(n² − 6n − 4)      >$&expand((n+1)*(n^2-6*n-4))         n³ − 5n² − 10n − 4.
+%
+% 19   (y − 3)(y + 5)            >$&expand((y-3)*(y+5))               y² + 2y − 15.
+%
+% 21   (x + 6)(x + 3)            >$&expand((x+6)*(x+3))               x² + 9x + 18.
+% -------------------------------------------------------------------------------------------------------
+%
+% * Latihan R.4: Pemfaktoran
+%
+% --------------------------------------------------------------------------------------------------------------
+% ----------------------------
+% No   Soal                      Perintah EMT                        Hasil dan penjelasan
+% ---- ------------------------- -----------------------------------
+% -----------------------------------------------------------------------
+% 9    3x³ − x² + 18x − 6        >$&factor(3*x^3-x^2+18*x-6)         (3x − 1)(x² + 6), pengelompokan dua-dua.
+%
+% 13   24x³ − 36x² + 72x − 108   >$&factor(24*x^3-36*x^2+72*x-108)   12(2x − 3)(x² + 3): faktor persekutuan 12
+% dahulu, lalu pengelompokan.
+%
+% 14   5a³ − 10a² + 25a − 50     >$&factor(5*a^3-10*a^2+25*a-50)     5(a − 2)(a² + 5).
+%
+% 15   x³ − x² − 5x + 5          >$&factor(x^3-x^2-5*x+5)            (x − 1)(x² − 5).
+%
+% 16   t³ + 6t² − 2t − 12        >$&factor(t^3+6*t^2-2*t-12)         (t + 6)(t² − 2).
+%
+% 19   w² − 7w + 10              >$&factor(w^2-7*w+10)               (w − 5)(w − 2): dua bilangan berjumlah −7
+% dan berhasilkali 10.
+%
+% 20   p² + 6p + 8               >$&factor(p^2+6*p+8)                (p + 2)(p + 4).
+%
+% 22   x² − 8x + 12              >$&factor(x^2-8*x+12)               (x − 6)(x − 2).
+%
+% —    16y³ − 250                >$&factor(16*y^3-250)               2(2y − 5)(4y² + 10y + 25): selisih kubus
+% setelah mengeluarkan 2.
+%
+% —    x² − x + 7                >$&factor(x^2-x+7)                  Tidak dapat difaktorkan atas bilangan bulat
+% (prima).
+% --------------------------------------------------------------------------------------------------------------
+% ----------------------------
+%
+% * Kesimpulan
+%
+% -   Komputasi Numerik & Simbolik Terpadu: Euler Math Toolbox (EMT) memungkinkan penyelesaian masalah
+%   matematika secara numerik (seperti :=, plot2d, matriks, dan operasi vektor/elemen) sekaligus simbolik
+%   melalui integrasi Maxima (dengan awalan &, $, expand, factor, solve, dan fourier_elim).
+%
+% -   Manipulasi Aljabar & Fungsi: Berbagai operasi dasar aljabar—mulai dari sifat eksponen, notasi ilmiah,
+%   urutan operasi, penjabaran polinomial, hingga pemfaktoran bertahap—dapat diverifikasi dan divisualisasikan
+%   grafiknya secara cepat menggunakan plot2d.
+%
+% -   Persamaan, Pertidaksamaan & Bilangan Kompleks: EMT mendukung pencarian solusi eksak maupun numerik untuk
+%   persamaan dan sistem persamaan, analisis himpunan penyelesaian pertidaksamaan, serta pengolahan bilangan
+%   kompleks (bagian real/imajiner, sekawan, modulus, argumen, dan bentuk rektangular).
+%
+% -   Matriks & Aplikasi Nyata: Penggunaan operator matriks (., \, inv, det, eigenvalues) mempermudah komputasi
+%   aljabar linear dan pemodelan praktis seperti pertumbuhan dan penarikan dana pada bunga majemuk secara
+%   serentak untuk banyak periode.
+%

@@ -1,0 +1,1838 @@
+% Nama : Saqiya Nur Azizah
+%
+% NIM : 25030630103
+%
+% Kelas : Matematika F
+%
+% Kegiatan belajar menggunakan EMT untuk Kalkulus
+%
+% 1.  Pendahuluan
+%
+% Materi kalkulus mencakup fungsi (aljabar, trigonometri, eksponensial, logaritma, komposisi fungsi), limit
+% fungsi, turunan fungsi, integral tak tentu, integral tentu beserta aplikasinya, serta barisan dan deret
+% (kekonvergenan barisan dan deret).
+%
+% 1.1 Peta perintah
+%
+% ----------------------------------------------------------------------------------------------------------
+% Perintah                    Kegunaan
+% --------------------------- ------------------------------------------------------------------------------
+% function f(x) := ...        fungsi numerik
+%
+% function f(x) &= ...        fungsi simbolik (Maxima), tetap dapat dihitung numerik
+%
+% function f(x) &&= ...       fungsi simbolik murni (tidak dapat dihitung langsung)
+%
+% limit(f,x,a[,plus|minus])   limit (Maxima); a boleh inf atau minf
+%
+% diff(f,x[,n])               turunan simbolik (Maxima) ke-n
+%
+% integrate(f,x[,a,b])        integral tak tentu/tentu (Maxima); integrate("f",a,b) = integral numerik EMT
+%
+% taylor(f,x,a,n)             deret Taylor
+%
+% iterate, sequence           iterasi dan barisan
+%
+% solve, bisect, newton       akar persamaan
+% ----------------------------------------------------------------------------------------------------------
+%
+% 2.  Mendefinisikan Fungsi
+%
+% 2.1 Landasan teori
+%
+% Fungsi f dari himpunan D (daerah asal/domain) ke himpunan bilangan real adalah aturan yang mengaitkan setiap x
+% di D dengan tepat satu nilai f(x). Himpunan semua nilai f(x) disebut daerah hasil (range). Grafik fungsi
+% adalah himpunan titik (x, f(x)).
+%
+% Komposisi fungsi f dan g didefinisikan sebagai (f∘g)(x) = f(g(x)), dengan daerah asal semua x di domain g yang
+% nilai g(x)-nya berada di domain f. Pada umumnya f∘g ≠ g∘f. Fungsi sepotong (piecewise) memakai rumus berbeda
+% pada selang berbeda.
+%
+% Terdapat beberapa cara mendefinisikan fungsi pada EMT:
+%
+% -   format nama_fungsi := rumus (fungsi numerik),
+%
+% -   format nama_fungsi &= rumus (fungsi simbolik, tetapi dapat dihitung secara numerik),
+%
+% -   format nama_fungsi &&= rumus (fungsi simbolik murni, tidak dapat dihitung langsung),
+%
+% -   fungsi sebagai program EMT.
+%
+% Setiap format harus diawali dengan perintah function (bukan sebagai ekspresi). Berikut contoh-contohnya.
+% Fungsi pertama:
+%
+% f(x) = 2x² + e^(sinx)
+>function f(x) := 2*x^2+exp(sin(x)) // fungsi numerik
+>f(0), f(1), f(pi)
+% 1
+%
+% 4.31977682472
+%
+% 20.7392088022
+%
+% Penjelasan hasil:
+% f(0) = 2 ⋅ 0 + e⁰ = 1; f(1) = 2 + e^(sin1) ≈ 4, 3198; f(π) = 2π² + e⁰ = 2π² + 1 ≈ 20, 7392.Sesuai hitungan
+% manual.
+>f(a) // tidak dapat dihitung nilainya
+% Variable or function a not found.
+%
+% Error in:
+%
+% f(a) // tidak dapat dihitung nilainya ...
+%
+% Penjelasan hasil: Karena f didefinisikan secara numerik (:=) dan variabel a belum punya nilai, EMT menolak
+% menghitung f(a). Untuk nilai simbolik, definisikan fungsi dengan &= (lihat 2.3).
+%
+% Tugas dari notebook: plot kurva fungsi f.
+%
+% Kode :
+>aspect(1.5); plot2d("f(x)",-4,4):
+ %image% EMT4Kalkulus-001.png
+% Penjelasan hasil: f(x) = 2x² + e^(sinx) selalu positif (karena 2x² ≥ 0 dan e^(sinx) ≥ 1/e) dan simetris
+% mendekati parabola 2x²;faktor e^(sinx) menambah riak kecil bernilai antara 0, 37 dan 2,72.
+%
+% Berikutnya kita definisikan fungsi
+%
+% $$g(x) = \sqrt{}(x² - 3x)/(x + 1)$$
+>function g(x) := sqrt(x^2-3*x)/(x+1)
+>g(3)
+>g(0)
+>g(1) // kompleks, tidak dapat dihitung oleh fungsi numerik
+% 0
+%
+% 0
+%
+% Floating point error!
+%
+% Error in sqrt
+%
+% Try "trace errors" to inspect local variables after errors.
+%
+% Penjelasan hasil: Domain g adalah x² − 3x ≥ 0dan x ≠  − 1, yaitu x ≤ 0 ataux ≥ 3 (kecuali x =  − 1).
+% g(3) = g(0) = 0 karena pembilangnya nol. Pada x = 1, nilai x² − 3x =  − 2 negatif sehingga akar tidak real;
+% fungsi numerik EMT menghasilkan galat. Pada grafik (merah, gambar di atas) tidak ada kurva untuk 0 < x < 3dan
+% ada lubang di x =  − 1.
+>f(g(5)) // komposisi fungsi
+>g(f(5))
+>function h(x) := f(g(x)) // definisi komposisi fungsi
+>h(5) // sama dengan f(g(5))
+% 2.20920171961
+%
+% 0.950898070639
+%
+% 2.20920171961
+%
+% Penjelasan hasil: $g(5) = \sqrt{}10/6 \approx 0,527$sehingga
+% f(g(5)) = 2(0,527)² + e^(sin0, 527) ≈ 2, 2092. Sebaliknya g(f(5)) = g(50,38) ≈ 0, 9509. Hasilnya berbeda, jadi
+% f ∘ g ≠ g ∘ f.
+%
+% Tugas dari notebook: plot h(x) = f(g(x))dan u(x) = g(f(x)) bersama-sama kurva f dan g dalam satu bidang
+% koordinat. Kodenya:
+>function u(x) := g(f(x))
+>plot2d("f(x)",-4,4,-2,30); plot2d("g(x)",>add,color=red); ...
+> plot2d("h(x)",>add,color=blue,style="--"); plot2d("u(x)",>add,color=green,style="-."):
+ %image% EMT4Kalkulus-002.png
+% Penjelasan hasil : h(x) = f(g(x))hanya ada di domain g(x≤0ataux≥3),dan nilainya mendekati f(1) = 4, 32 ketika
+% x besar sebabg(x) → 1. u(x) = g(f(x))ada hanya jika f(x) ≥ 3(karena f(x) positif sehingga syarat x² − 3x ≥ 0
+% menjadi f ≥ 3), yaitu untuk |x| cukup besar, dan nilainya naik menuju 1.
+>f(0:10) // nilai-nilai f(0), f(1), ..., f(10)
+>fmap(0:10) // sama dengan f(0:10), berlaku untuk semua fungsi
+>gmap(200:210)
+% [1, 4.31978, 10.4826, 19.1516, 32.4692, 50.3833, 72.7562, 99.929, 130.69,
+%
+% 163.51, 200.58]
+%
+% [1, 4.31978, 10.4826, 19.1516, 32.4692, 50.3833, 72.7562, 99.929, 130.69,
+%
+% 163.51, 200.58]
+%
+% [0.987534, 0.987596, 0.987657, 0.987718, 0.987778, 0.987837, 0.987896, 0.987954, 0.988012, 0.988069, 0.988126]
+%
+% Penjelasan hasil: Fungsi dapat dipanggil dengan vektor: hasilnya vektor nilai fungsi. fmap(...) memberi hasil
+% yang sama dan berlaku untuk semua fungsi (memaksa pemetaan elemen demi elemen). Nilai g(200) sampai g(210)
+% mendekati 1 (≈ 0,9875 sampai 0,9881), sesuai lim g(x) = 1 untuk x → ∞.
+%
+% 2.2 Fungsi sepotong
+%
+% Misalkan akan didefinisikan fungsi
+%
+% f(x) = x³jikax > 0; f(x) = x²jikax ≤ 0
+%
+% Fungsi ini tidak dapat didefinisikan secara "inline" dengan :=, melainkan sebagai program. Kata "map" dipakai
+% agar fungsi dapat menerima vektor sebagai masukan dan menghasilkan vektor; tanpa "map" fungsi hanya menerima
+% satu nilai.
+>function map f(x) ...
+% $ if x>0 then return x^3
+%
+% $ else return x^2
+%
+% $ endif;
+%
+% $endfunction
+>f(1)
+>f(-2)
+>f(-5:5)
+% 1
+%
+% 4
+%
+% [25, 16, 9, 4, 1, 0, 1, 8, 27, 64, 125]
+>aspect(1.5); plot2d("f(x)",-5,5):
+ %image% EMT4Kalkulus-003.png
+% Penjelasan hasil: f(1) = 1³ = 1dan f(−2) = (−2)² = 4. Untuk vektor −5:5, nilai di sisi kiri adalah kuadrat
+% (25, 16, 9, 4, 1, 0) dan di sisi kanan adalah kubik (1, 8, 27, 64, 125). Grafiknya menyatu mulus di titik asal
+% (kedua cabang bernilai 0 di x = 0), tetapi di kanan naik lebih cepat (kubik) sampai 125 di x = 5, sedangkan di
+% kiri hanya parabola sampai 25.
+%
+% 2.3 Fungsi simbolik
+>function f(x) &= 2*E^x // fungsi simbolik
+>$f(a) // nilai fungsi secara simbolik
+>f(E) // nilai fungsi berupa bilangan desimal
+>$f(E), $float(%)
+% 2 E^x
+%
+% 2 e^a (tampilan rumus)
+%
+% 30.308524483
+%
+% 2 e^e = 30.30852448295852
+%
+% Penjelasan hasil: Dengan &=,f dapat diberi argumen simbolik (hasilnya 2e^(a)) maupun numerik
+% (f(e)=2e^(e)≈30,3085). float(%) mengubah hasil simbolik terakhir menjadi bilangan desimal.
+>function g(x) &= 3*x+1
+>function h(x) &= f(g(x)) // komposisi fungsi
+>plot2d("h(x)",-1,1):
+% 3 x + 1
+%
+% 3 x + 1
+%
+% 2 E
+ %image% EMT4Kalkulus-004.png
+% Penjelasan hasil: Komposisi f(g(x)) = 2e^(3x + 1)diperoleh secara simbolik. Nilainya naik eksponensial dari
+% 2e⁻² ≈ 0, 27 di x =  − 1 sampai 2e⁴ ≈ 109, 2dix = 1.
+%
+% 2.4 Latihan: fungsi dan komposisi
+%
+% Berikut enam fungsi berbeda jenis, nilai-nilainya, komposisi dua fungsi, dan sebuah fungsi dua variabel.
+%
+% ------------------------------------------------------------------------
+% No    Fungsi                       Jenis
+% ----- ---------------------------- -------------------------------------
+% 1     f₁(x) = x³ − 2x + 1          polinom
+%
+% 2     f₂(x) = (x + 1)/(x − 2)      rasional
+%
+% 3     f₃(x) = √(4 − x²)            akar (setengah lingkaran)
+%
+% 4     f₄(x) = sin x + cos 2x       trigonometri
+%
+% 5     f₅(x) = e^{−x²}              eksponensial (Gauss)
+%
+% 6     f₆(x) = ln(x² + 1)           logaritma
+% ------------------------------------------------------------------------
+>function f1(x) := x^3-2*x+1; function f2(x) := (x+1)/(x-2); ...
+>function f3(x) := sqrt(4-x^2); function f4(x) := sin(x)+cos(2*x); ...
+>function f5(x) := exp(-x^2); function f6(x) := log(x^2+1);
+>f1(-2:2), f2(3), f3(1), f4(pi/6), f5(1), f6(1)
+>f6(f5(1)), f5(f6(1)), f3(f5(1)) // komposisi
+% [-3, 2, 1, 0, 5]
+%
+% 4
+%
+% 1.73205080757
+%
+% 1
+%
+% 0.367879441171
+%
+% 0.69314718056
+%
+% 0.126928011043
+%
+% 0.618503137802
+%
+% 1.96587505116
+%
+% Penjelasan hasil: Nilai f₁ pada −2, −1, 0, 1, 2 adalah −3, 2, 1, 0, 5. $f₂(3) = 4/1 = 4;f₃(1) = \sqrt{}3
+% \approx 1,732;f₄(\pi/6) = 0,5 + 0,5 = 1;f₅(1) = e^{- 1} \approx 0,3679;f₆(1) = ln2 \approx 0,6931.$
+% Komposisi:f₆(f₅(1)) = ln(e⁻¹…) tidak sama dengan f₅(f₆(1)); yang pertama  = ln(e⁻²+1) ≈ 0, 1269sedangkan yang
+% kedua =e^(−(ln2)²) ≈ 0, 6185, sehingga komposisi tidak komutatif. $f₃\left( f₅(1) \right) = \sqrt{}\left( 4 -
+% e^{- 2} \right) \approx 1,9659.$
+>plot2d(["f1(x)","f4(x)","f5(x)","f6(x)"],-3,3,-3,3,color=[blue,red,green,black]):
+ %image% EMT4Kalkulus-005.png
+% Penjelasan hasil: Panel menunjukkan: kubik f₁ memotong sumbu-x tiga kali; f₂ punya asimtot tegak x = 2 dan
+% asimtot datar y = 1;f₃ setengah lingkaran jari-jari 2;f₄gelombang berperiode 2π;f₅ lonceng; dan f₆ berbentuk
+% mangkuk yang simetris.
+%
+% Fungsi dua variabel:
+%
+% f(x,y) = x²y − y³
+>function F(x,y) := x^2*y-y^3
+>F(1,2), F(2,1), F(3,-1)
+>plot3d("x^2*y-y^3",r=2,>hue,>spectral):
+% -6
+%
+% 3
+%
+% -8
+%
+% Penjelasan hasil: F(1,2) = 2 − 8 =  − 6; F(2,1) = 4 − 1 = 3; F(3,−1) =  − 9 + 1 =  − 8. Grafiknya (plot3d)
+% berbentuk "pelana monyet" (monkey saddle) di titik asal karena F = y(x²−y²) = y(x−y)(x+y)berubah tanda
+% melintasi tiga garis y = 0, y = x, dany =  − x.
+%
+% 3.  Menghitung Limit
+%
+% 3.1 Landasan teori
+%
+% Limit fungsi f(x) ketika x mendekati a adalah L, ditulis limf(x) = L, bila nilai f(x) dapat dibuat sedekat
+% mungkin ke L dengan mengambil x cukup dekat ke a (tetapi x ≠ a). Secara formal (ε–δ): untuk setiap ε > 0 ada
+% δ > 0 sehingga 0 < |x−a| < δ mengakibatkan |f(x)−L| < ε. Limit ada bila limit kiri dan limit kanan ada dan
+% sama.
+%
+% -   Sifat : limit jumlah, selisih, hasil kali, dan hasil bagi (penyebut limit ≠ 0) sama dengan jumlah,
+%   selisih, hasil kali, dan hasil bagi limit-limitnya.
+%
+% -   Bentuk tak tentu : 0/0, ∞/∞, ∞ − ∞, 0·∞, 1^∞, 0⁰, ∞⁰. Diselesaikan dengan faktorisasi, merasionalkan,
+%   aturan L'Hôpital, atau limit khusus.
+%
+% -   Limit khusus  : limsinx/x = 1(x→0); lim(1+1/x)^(x) = e(x→∞); lim(e^(h)−1)/h = 1(h→0).
+%
+% -   Limit di tak hingga menentukan asimtot datar; limit tak hingga di sebuah titik menentukan asimtot tegak.
+%
+% -   Fungsi f kontinu di a bila lim f(x) = f(a).
+%
+% Perhitungan limit pada EMT memakai fungsi Maxima "limit". Fungsi ini dapat memakai ekspresi atau fungsi yang
+% sudah didefinisikan. Nilai limit dapat dihitung pada sebarang nilai atau tak hingga (inf, minf). Limit kiri
+% dan kanan dihitung dengan opsi "minus" atau "plus". Hasil limit dapat berupa nilai, "und" (tak terdefinisi),
+% "ind" (tak tentu tetapi terbatas), atau "infinity" (tak hingga kompleks). Perhatikan cara menampilkan
+% perhitungan secara lengkap (showev), tidak hanya hasilnya.
+%
+% 3.2 Contoh-contoh limit dan penjelasannya
+>$showev('limit(sqrt(x^2-3*x)/(x+1),x,inf))
+% lim_{x→∞} √(x²−3x)/(x+1) = 1
+%
+% Penjelasan hasil: Untuk x besar,$\sqrt{}(x² - 3x) \approx |x|$dan x + 1 ≈ x sehingga hasil bagi mendekati 1:
+% asimtot datar y = 1 (sesuai nilai g(200) ≈ 0,9875 di atas).
+>$limit((x^3-13*x^2+51*x-63)/(x^3-4*x^2-3*x+18),x,3)
+% -4/5
+%
+% (bentuk lengkap) lim_{x→3} (x³−13x²+51x−63)/(x³−4x²−3x+18) = −4/5
+%
+% Penjelasan hasil: Di x = 3pembilang dan penyebut sama-sama 0 (bentuk 0/0): pembilang = (x−3)²(x−7)dan penyebut
+% =(x−3)²(x+2). Setelah(x−3)²dibuang diperoleh (x−7)/(x+2) →  − 4/5. Fungsi tidak kontinu (tidak terdefinisi) di
+% x = 3 tetapi limitnya ada; grafik memperlihatkan "lubang" di titik (3, −4/5).
+>aspect(1.5); plot2d("(x^3-13*x^2+51*x-63)/(x^3-4*x^2-3*x+18)",0,4); plot2d(3,-4/5,>points,style="ow",>add):
+ %image% EMT4Kalkulus-006.png
+>$limit(2*x*sin(x)/(1-cos(x)),x,0)
+% 4
+%
+% Penjelasan hasil: Dengan 1 − cosx ≈ x²/2dansinx ≈ x, 2xsinx/(1−cosx) ≈ 2x²/(x²/2) = 4. Fungsi tidak
+% terdefinisi di x = 0 tetapi mendekati 4 (lubang pada titik (0,4)).
+>plot2d("2*x*sin(x)/(1-cos(x))",-pi,pi); plot2d(0,4,>points,style="ow",>add):
+ %image% EMT4Kalkulus-007.png
+>$limit(cot(7*h)/cot(5*h),h,0)
+% 5/7
+%
+% (bentuk lengkap) lim_{h→0} cot(7h)/cot(5h) = 5/7
+%
+% Penjelasan hasil: cot (7h)/cot (5h) = [tan5h/tan7h] → 5h/7h = 5/7. Fungsi tidak terdefinisi di h = 0 (cot 0
+% tak hingga), tetapi limitnya 5/7 ≈ 0, 7143 seperti tampak pada sumbu-y grafik (0,7143).
+>plot2d("cot(7*x)/cot(5*x)",-0.001,0.001); plot2d(0,5/7,>points,style="ow",>add):
+ %image% EMT4Kalkulus-008.png
+>$showev('limit(((x/8)^(1/3)-1)/(x-8),x,8))
+% lim_{x→8} ((x/8)^{1/3} − 1)/(x − 8) = 1/24
+%
+% Penjelasan hasil: Ini turunan g(x) = (x/8)^(1/3)dix = 8 : g′(x) = (1/3)(x/8)^(−2/3)(1/8),jadi
+% g′(8) = 1/24 ≈ 0, 04167. Grafiknya (panel pertama pada gambar gabungan di bawah) menunjukkan nilai fungsi
+% mendekati 0,0417 di x = 8.
+>$showev('limit(1/(2*x-1),x,0))
+% lim_{x→0} 1/(2x−1) = −1
+%
+% Penjelasan hasil: Fungsi kontinu di x = 0 (penyebut  − 1 ≠ 0) sehingga limit sama dengan nilai fungsi:
+% 1/(−1) =  − 1.
+>$showev('limit((x^2-3*x-10)/(x-5),x,5))
+% lim_{x→5} (x²−3x−10)/(x−5) = 7
+%
+% Penjelasan hasil: Pembilang  = (x−5)(x+2), maka hasil bagi = x + 2 untuk x ≠ 5, dan limit di 5 adalah 7.
+% Grafik berupa garis y = x + 2 dengan lubang di (5, 7).
+>$showev('limit(sqrt(x^2+x)-x,x,inf))
+% lim_{x→∞} (√(x²+x) − x) = 1/2
+%
+% Penjelasan hasil: Bentuk ∞ − ∞.Dikalikan sekawan:$\left( \sqrt{}(x² + x) - x \right)\left( \sqrt{}(x² + x) + x
+% \right)/\left( \sqrt{}(x² + x) + x \right) = x/\left( \sqrt{}(x² + x) + x \right) = 1/\left( \sqrt{}(1 + 1/x)
+% + 1 \right) \rightarrow 1/2$. Grafik naik mendekati asimtot y = 0, 5.
+>$showev('limit(abs(x-1)/(x-1),x,1,minus))
+% lim_{x↑1} |x−1|/(x−1) = −1
+%
+% Penjelasan hasil: Untuk x < 1, |x−1| =  − (x−1) sehingga hasil bagi = −1. Untuk limit dari kanan (x ↓ 1)
+% dipakai opsi plus: |x−1| = x − 1 sehingga hasilnya 1. Karena limit kiri (−1) ≠ limit kanan (1), limit dua sisi
+% di x = 1 tidak ada.
+>$showev('limit(abs(x-1)/(x-1),x,1,plus)) // latihan: limit dari kanan
+% lim_{x↓1} |x−1|/(x−1) = 1
+>$showev('limit(sin(x)/x,x,0))
+>plot2d("sin(x)/x",-pi,pi); plot2d(0,1,>points,style="ow",>add):
+% lim_{x→0} sin x / x = 1
+ %image% EMT4Kalkulus-009.png
+% Penjelasan hasil: Limit khusus yang paling mendasar. Grafik berbentuk lonceng dengan puncak 1 di x = 0(lubang
+% di titik itu) dan memotong sumbu-x di x =  ± π.
+>$showev('limit(sin(x^3)/x,x,0))
+% lim_{x→0} sin(x³)/x = 0
+%
+% Penjelasan hasil: sin (x³)/x ≈ x³/x = x² → 0.
+>$showev('limit(log(x), x, minf))
+>$showev('limit((-2)^x,x, inf))
+% lim_{x→−∞} log x = infinity
+%
+% lim_{x→∞} (−2)^x = infinity
+%
+% Penjelasan hasil: log x tidak terdefinisi (kompleks) untuk x < 0,sehingga Maxima memberi "infinity" (tak
+% hingga kompleks). Demikian juga (−2)^(x)berosilasi tanda dengan besar tak terbatas sehingga limit riilnya
+% tidak ada.
+>$showev('limit(t-sqrt(2-t),t,2,minus))
+>$showev('limit(t-sqrt(2-t),t,2,plus))
+>$showev('limit(t-sqrt(2-t),t,5,plus)) // Perhatikan hasilnya
+>plot2d("x-sqrt(2-x)",0,2):
+% lim_{t↑2} (t − √(2−t)) = 2
+%
+% lim_{t↓2} (t − √(2−t)) = 2
+%
+% lim_{t↓5} (t − √(2−t)) = 5 − √3 i
+ %image% EMT4Kalkulus-010.png
+% Penjelasan hasil: Limit kiri di t = 2 adalah 2 − 0 = 2. Limit kanan juga dilaporkan 2 oleh Maxima, padahal
+% untuk t > 2 nilai 2 − t negatif sehingga akarnya tidak real; secara riil fungsi hanya ada untuk t ≤ 2 (limit
+% sepihak dari kiri). Untuk$t = 5,\sqrt{}(2 - 5) = \sqrt{}( - 3) = \sqrt{}3i$ sehingga hasilnya bilangan
+% kompleks $5 - \sqrt{}3i.$ Grafik hanya ada untukx ≤ 2dan menanjak mendekati 2.
+>$showev('limit((x^2-9)/(2*x^2-5*x-3),x,3))
+>$showev('limit((1-cos(x))/x,x,0))
+>$showev('limit((x^2+abs(x))/(x^2-abs(x)),x,0))
+% lim_{x→3} (x²−9)/(2x²−5x−3) = 6/7
+%
+% lim_{x→0} (1−cos x)/x = 0
+%
+% lim_{x→0} (|x|+x²)/(x²−|x|) = −1
+%
+% Penjelasan hasil:
+% (x²−9)/(2x²−5x−3) = (x−3)(x+3)/((2x+1)(x−3)) = (x+3)/(2x+1) → 6/7.(1−cosx)/x ≈ (x²/2)/x = x/2 → 0. Pada limit
+% ketiga, untuk x ≠ 0 kecil: (|x|+x²)/(x²−|x|) = (1+|x|)/(|x|−1) →  − 1.
+>$showev('limit((1+1/x)^x,x,inf))
+>plot2d("(1+1/x)^x",0,1000):
+% lim_{x→∞} (1 + 1/x)^x = e
+ %image% EMT4Kalkulus-011.png
+% Penjelasan hasil: Definisi bilangan e. Grafik naik cepat lalu mendatar mendekati e ≈ 2, 71828; padax = 1000
+% nilainya 2,7169.
+>$showev('limit((1+k/x)^x,x,inf))
+>$showev('limit((1+x)^(1/x),x,0))
+>$showev('limit((x/(x+k))^x,x,inf))
+>$showev('limit((E^x-E^2)/(x-2),x,2))
+% lim_{x→∞} (1 + k/x)^x = e^k
+%
+% lim_{x→0} (1 + x)^{1/x} = e
+%
+% lim_{x→∞} (x/(x+k))^x = e^{−k}
+%
+% lim_{x→2} (e^x − e²)/(x − 2) = e²
+%
+% Penjelasan hasil: Dengan u = x/k, (1+k/x)^(x) = [(1+1/u)^(u)]^(k) → e^(k).Limit kedua adalah bentuk
+% (1+x)^(1/x) → e. Yang ketiga adalah kebalikan dari(1+k/x)^(x) sehingga e^(−k). Limit terakhir adalah turunan
+% e^(x) di x = 2, yaitu e² ≈ 7, 389.
+>$showev('limit(sin(1/x),x,0))
+>$showev('limit(sin(1/x),x,inf))
+>plot2d("sin(1/x)",-0.001,0.001):
+% lim_{x→0} sin(1/x) = ind
+%
+% lim_{x→∞} sin(1/x) = 0
+ %image% EMT4Kalkulus-012.png
+% Penjelasan hasil: Ketika x → 0, 1/x → ∞sehingga sin (1/x) berosilasi cepat di antara −1 dan 1 tanpa mendekati
+% satu nilai: limit tidak ada (Maxima: "ind" = tak tentu tetapi terbatas). Ketika x → ∞, 1/x → 0sehingga
+% sin (1/x) → 0. Grafik di dekat 0 terlihat sebagai pita hitam padat.
+>plot2d("((x/8)^(1/3)-1)/(x-8)",7,9); plot2d(8,1/24,>points,style="ow",>add):
+>plot2d("sqrt(x^2+x)-x",1,200); plot2d(">") // menuju asimtot y=1/2
+ %image% EMT4Kalkulus-013.png
+% Penjelasan hasil: Pada setiap panel, kurva mendekati nilai limit yang dihitung Maxima:
+% panel(1/24,−1,7,1/2,0,6/7,0,−1,e,e²).Panel |x−1|/(x−1)memperlihatkan dua nilai berbeda (−1 di kiri, 1 di
+% kanan) sehingga limitnya tidak ada; panelsin (1/x) berosilasi tak terbatas di sekitar 0.
+%
+% 3.3 Latihan limit
+%
+% Soal (dari buku Kalkulus): hitung limit berikut dengan EMT dan konfirmasikan dengan grafik.
+%
+% Soal L1: faktorisasi
+%
+% % latex: Hitung $\lim_{x\to 2}\dfrac{x^2-4}{x-2}$ dan gambarlah grafiknya.
+>$showev('limit((x^2-4)/(x-2),x,2))
+>plot2d("x+2",0,4); plot2d(2,4,>points,style="ow",>add):
+% lim_{x→2} (x²−4)/(x−2) = 4
+ %image% EMT4Kalkulus-014.png
+% Penjelasan hasil: (x²−4)/(x−2) = x + 2untuk x ≠ 2 sehingga limitnya 4. Grafik berupa garis lurus dengan lubang
+% di (2,4) (fungsi tidak terdefinisi di x = 2).
+%
+% Soal L2: limit di tak hingga (asimtot datar)
+%
+% % latex: Hitung $\lim_{x\to\infty}\dfrac{3x^2+2x}{x^2+1}$.
+>$showev('limit((3*x^2+2*x)/(x^2+1),x,inf))
+>plot2d("(3*x^2+2*x)/(x^2+1)",-15,15); plot2d("3",>add,style="--",color=red):
+% lim_{x→∞} (3x²+2x)/(x²+1) = 3
+ %image% EMT4Kalkulus-015.png
+% Penjelasan hasil: Dengan membagi pembilang dan penyebut dengan x²didapat (3+2/x)/(1+1/x²) → 3.Grafik mendekati
+% garisy = 3 baik untuk x → ∞ maupun x →  − ∞.
+%
+% Soal L3 sampai L5: limit lain
+%
+% % latex: (a) $\lim_{x\to 0}\dfrac{\tan 3x}{x}$, (b) $\lim_{x\to 0^+} x\ln x$, (c) $\lim_{x\to\infty} x^{1/x}$.
+>$showev('limit(tan(3*x)/x,x,0))
+>$showev('limit(x*log(x),x,0,plus))
+>$showev('limit(x^(1/x),x,inf))
+% lim_{x→0} tan(3x)/x = 3
+%
+% lim_{x→0⁺} x log x = 0
+%
+% lim_{x→∞} x^{1/x} = 1
+%
+% Penjelasan hasil: (a) tan3x/x = 3 ⋅ (sin3x/3x)/cos3x → 3 ⋅ 1/1 = 3. (b) bentuk 0 ⋅ ∞; dengan
+% xlnx = lnx/(1/x)dan L'Hôpital diperoleh(1/x)/(−1/x²) =  − x → 0.(c)ln (x^(1/x)) = (lnx)/x → 0sehingga
+% x^(1/x) → e⁰ = 1.
+%
+% 4.  Turunan Fungsi
+%
+% 4.1 Landasan teori
+%
+% Turunan fungsi f di x didefinisikan sebagai limit hasil bagi selisih:
+%
+% f′(x) = lim_(h → 0)[f(x+h)−f(x)]/h
+%
+% Secara geometri,f′(a) adalah kemiringan garis singgung grafik di titik (a,f(a)); persamaan garis singgungnya
+% y = f(a) + f′(a)(x−a). Secara fisika, turunan adalah laju perubahan sesaat.
+%
+% -------------------------------------------------------------------------------------------
+% Fungsi                          Turunan
+% ------------------------------- -----------------------------------------------------------
+% x^n                             n x^{n−1}
+%
+% sin x, cos x                    cos x, −sin x
+%
+% tan x                           sec² x = 1/cos² x
+%
+% e^x, ln x                       e^x, 1/x
+%
+% arcsin x                        1/√(1 − x²)
+%
+% sinh x, cosh x                  cosh x, sinh x
+%
+% x^x                             x^x (ln x + 1)
+%
+% (f g)', (f/g)', f(g(x))'        f'g + fg', (f'g − fg')/g², f'(g(x)) g'(x) (aturan rantai)
+% -------------------------------------------------------------------------------------------
+%
+% Titik kritis memenuhi f′(x) = 0. Uji turunan pertama: bila f′ berubah dari + ke −, terdapat maksimum lokal;
+% dari − ke +, minimum lokal. Uji turunan kedua: f″(c) > 0 minimum, f″(c) < 0 maksimum.
+%
+% 4.2 Turunan dengan definisi (limit)
+%
+% Berikut contoh menentukan turunan dengan definisi turunan (limit).
+>$showev('limit(((x+h)^2-x^2)/h,h,0)) // turunan x^2
+>p &= expand((x+h)^2-x^2)|simplify; $p //pembilang dijabarkan dan disederhanakan
+>q &=ratsimp(p/h); $q // ekspresi yang akan dihitung limitnya disederhanakan
+>$limit(q,h,0) // nilai limit sebagai turunan
+% lim_{h→0} ((x+h)²−x²)/h = 2x
+%
+% p = 2 h x + h²
+%
+% q = 2 x + h
+%
+% 2 x
+%
+% Penjelasan hasil: Langkah manual : (x+h)² − x² = 2hx + h²;dibagi h menjadi 2x + h; ketika h → 0diperoleh 2x.
+% Jadi (x²)′ = 2x.
+>$showev('limit(((x+h)^n-x^n)/h,h,0)) // turunan x^n
+% lim_{h→0} ((x+h)^n − x^n)/h = n x^{n−1}
+%
+% Penjelasan hasil: Pertanyaan notebook: mengapa hasilnya nx^(n − 1)? Jawab: dengan teorema binomial(x+h)^(n) = 
+% x^(n) + nx^(n − 1)h + C(n,2)x^(n − 2)h² + … + h^(n).Maka((x+h)^(n)−x^(n))/h = nx^(n − 1) + C(n,2)x^(n − 2)h + 
+% … + h^(n − 1). Ketika h → 0 semua suku yang memuat hhilang sehingga sisanya nx^(n − 1).
+>$showev('limit((sin(x+h)-sin(x))/h,h,0)) // turunan sin(x)
+% lim_{h→0} (sin(x+h) − sin x)/h = cos x
+%
+% Penjelasan hasil: Jawab: sin (x+h) = sinxcosh + cosxsinh.
+% Maka(sin(x+h)−sinx)/h = sinx ⋅ (cosh−1)/h + cosx ⋅ (sinh)/h. Karena(sinh)/h → 1dan
+% (cosh−1)/h =  − (sinh/h) ⋅ (sinh/(1+cosh)) →  − 1 ⋅ 0 = 0, hasilnya cosx.
+>$showev('limit((log(x+h)-log(x))/h,h,0)) // turunan log(x)
+% lim_{h→0} (log(x+h) − log x)/h = 1/x
+%
+% Penjelasan hasil: Jawab:(ln(x+h)−lnx)/h = (1/h)ln (1+h/x) = (1/x) ⋅ ln(1+u)/u dengan u = h/x. Dengan
+% u → 0, ln(1+u)/u = ln[(1+u)^(1/u)] → lne = 1 (limit khusus pada Bab 3). Jadi hasilnya 1/x.
+>$showev('limit((1/(x+h)-1/x)/h,h,0)) // turunan 1/x
+% lim_{h→0} (1/(x+h) − 1/x)/h = −1/x²
+%
+% Penjelasan hasil: 1/(x+h) − 1/x =  − h/(x(x+h)); dibagi h menjadi  − 1/(x(x+h)) →  − 1/x².
+%
+% 4.3 Turunan e^x dan trik limit pada Maxima
+>$showev('limit((E^(x+h)-E^x)/h,h,0)) // turunan f(x)=e^x
+% Answering "Is x an integer?" with "integer"
+%
+% ... (berulang)
+%
+% Maxima is asking
+%
+% Is x an integer?
+%
+% Use assume!
+%
+% Error in:
+%
+% Penjelasan hasil: Maxima bermasalah dengan limit ini dan meminta informasi tambahan (apakah x bilangan bulat).
+% Karena itu diperlukan trik: faktorkan lebih dahulu e^(x + h) − e^(x) = e^(x)(e^(h)−1),lalu hitung limit
+% (e^(h)−1)/h secara terpisah.
+>$showev('limit((E^h-1)/h,h,0))
+>$showev('factor(E^(x+h)-E^x))
+>$showev('limit(factor((E^(x+h)-E^x)/h),h,0)) // turunan f(x)=e^x
+% lim_{h→0} (e^h − 1)/h = 1
+%
+% factor(e^{x+h} − e^x) = (e^h − 1) e^x
+%
+% (lim_{h→0} (e^h − 1)/h) e^x = e^x
+%
+% Penjelasan hasil: Hasil : (e^(x))′ = e^(x), karenalim (e^(h)−1)/h = 1 (limit khusus; sama dengan turunan
+% e^(x)dix = 0).
+%
+% 4.4 Turunan x^x dan penggunaan asumsi
+>function f(x) &= x^x
+>$showev('limit(f(x),x,0))
+% x^x
+%
+% lim_{x→0} x^x = 1
+%
+% Tugas notebook: gambar kurva y = x^(x).
+>plot2d("x^x",0,3):
+ %image% EMT4Kalkulus-016.png
+% Penjelasan hasil: x^(x)terdefinisi untukx > 0, nilainya mendekati 1 ketika x → 0⁺, turun sampai minimum
+% (1/e)^(1/e) ≈ 0, 6922 di x = 1/e ≈ 0, 3679, lalu naik cepat melewati 1 di x = 1dan 27 di x = 3.
+>$showev('limit((f(x+h)-f(x))/h,h,0)) // turunan f(x)=x^x
+% lim_{h→0} ((x+h)^{x+h} − x^x)/h = infinity
+%
+% Penjelasan hasil: Di sini Maxima juga bermasalah: tanpa informasi tanda x, hasilnya salah ("infinity").
+% Diperlukan asumsi nilai x.
+>&assume(x>0); $showev('limit((f(x+h)-f(x))/h,h,0)) // turunan f(x)=x^x
+>&forget(x>0) // jangan lupa, lupakan asumsi untuk kembali ke semula
+>&forget(x<0)
+>&facts()
+% lim_{h→0} ((x+h)^{x+h} − x^x)/h = x^x (log x + 1)
+%
+% [x > 0]
+%
+% [x < 0]
+%
+% []
+%
+% Penjelasan hasil: Jawab (mengapa x^(x)(lnx+1)):misalkan y = x^(x), makalny = xlnx. Turunkan kedua ruas:
+% y′/y = lnx + 1, sehingga y′ = x^(x)(lnx+1). Turunannya nol dilnx =  − 1, yaitu x = 1/e, titik minimum yang
+% tampak pada grafik. &forget menghapus asumsi sehingga &facts() kembali kosong [].
+%
+% 4.5 Turunan fungsi invers trigonometri dan tan
+>$showev('limit((asin(x+h)-asin(x))/h,h,0)) // turunan arcsin(x)
+>$showev('limit((tan(x+h)-tan(x))/h,h,0)) // turunan tan(x)
+% lim_{h→0} (asin(x+h) − asin x)/h = 1/√(1 − x²)
+%
+% lim_{h→0} (tan(x+h) − tan x)/h = 1/cos² x
+%
+% Penjelasan hasil: arcsin: misalkan y = arcsin x, maka sin y = x. Turunkan: cos y · y' = 1, sehingga y' = 1/cos
+% y = 1/√(1 − sin² y) = 1/√(1 − x²) (cos y ≥ 0 pada [−π/2, π/2]). tan: tan x = sin x / cos x; dengan aturan
+% hasil bagi (cos x · cos x + sin x · sin x)/cos² x = 1/cos² x = sec² x.
+>function f(x) &= sinh(x) // definisikan f(x)=sinh(x)
+>function df(x) &= limit((f(x+h)-f(x))/h,h,0); $df(x) // df(x) = f'(x)
+>plot2d(["f(x)","df(x)"],-pi,pi,color=[blue,red]):
+% sinh(x)
+%
+% df(x) = e^{−x} (e^{2x} + 1)/2
+ %image% EMT4Kalkulus-017.png
+% Penjelasan hasil: Hasil Maxima e^(−x)(e^(2x)+1)/2 = (e^(x)+e^(−x))/2 = coshx. Jadi (sinh x)' = cosh x. Pada
+% grafik, sinh x (biru) adalah fungsi ganjil yang naik; cosh x (merah) adalah fungsi genap dengan nilai minimum
+% 1 di x = 0 dan menyinggung nilai kemiringan sinh: di x = 0 kemiringan sinh adalah 1 = cosh 0.
+%
+% 4.6 Turunan dengan diff dan diffc
+>function f(x) &= sin(3*x^5+7)^2
+>diff(f,3), diffc(f,3)
+% sin(3 x^5 + 7)^2
+%
+% 1198.32948904
+%
+% 1198.72863721
+%
+% Penjelasan hasil: Pertanyaan notebook: apa beda diff dan diffc? Keduanya menghitung turunan secara numerik di
+% x = 3, tetapi hasilnya berbeda pada angka desimal ketiga. Nilai eksaknya (lihat di bawah) adalah 2430 cos 736
+% sin 736 = 1198,7286372; diffc memberi 1198,72863721 (sesuai), sedangkan diff memberi 1198,3295 (galat ≈ 0,4).
+% Jadi pada contoh ini diffc lebih akurat. (Untuk perbedaan algoritmanya, lihat bantuan EMT: help diff dan help
+% diffc; secara umum diff memakai beda hingga dan diffc langkah kompleks.)
+>$showev('diff(f(x),x))
+>$% with x=3
+>$float(%)
+>plot2d(f,0,3.1):
+% d/dx sin²(3x⁵ + 7) = 30 x⁴ cos(3x⁵ + 7) sin(3x⁵ + 7)
+%
+% = 2430 cos 736 sin 736 (di x = 3)
+%
+% = 1198.728637211748
+ %image% EMT4Kalkulus-018.png
+% Penjelasan hasil: Dengan aturan rantai: d/dxsin²(u) = 2sinucosu ⋅ u′ dengan u = 3x⁵ + 7 dan u' = 15x⁴,
+% sehingga 30x⁴ sin u cos u. Di x = 3: u = 736, 30·81 = 2430. Grafik f(x) = sin²(3x⁵ + 7) pada [0, 3,1]
+% berosilasi semakin rapat karena argumen 3x⁵ + 7 tumbuh sangat cepat (pada x kecil osilasi lambat).
+>function f(x) &=5*cos(2*x)-2*x*sin(2*x) // mendifinisikan fungsi f
+>function df(x) &=diff(f(x),x) // fd(x) = f'(x)
+>$'f(1)=f(1), $float(f(1)), $'f(2)=f(2), $float(f(2)) // nilai f(1) dan f(2)
+>xp=solve("df(x)",1,2,0) // solusi f'(x)=0 pada interval [1, 2]
+>df(xp), f(xp) // cek bahwa f'(xp)=0 dan nilai ekstrim di titik tersebut
+>plot2d(["f(x)","df(x)"],0,2*pi,color=[blue,red]): //grafik fungsi dan turunannya
+% f(x) = 5 cos(2x) − 2x sin(2x)
+%
+% df(x) = (−12 sin(2x)) − 4x cos(2x)
+%
+% f(1) = 5 cos 2 − 2 sin 2 = −0.2410081230863468
+%
+% f(2) = 5 cos 4 − 4 sin 4 = −3.899329036387075
+%
+% xp = 1.35822987384
+%
+% 0
+%
+% -5.67530133759
+ %image% EMT4Kalkulus-019.png
+% Penjelasan hasil: f'(x) = −10 sin 2x − 2 sin 2x − 4x cos 2x = −12 sin 2x − 4x cos 2x. solve("df(x)",1,2,0)
+% mencari akar f'(x) = 0 pada selang [1,2] dengan tebakan awal 0: hasilnya x ≈ 1,3582, dan di titik itu f' = 0
+% serta f ≈ −5,6753, yaitu nilai minimum lokal. Pada grafik, setiap kali kurva biru mencapai "puncak" atau
+% "lembah", kurva merah (turunan) memotong sumbu-x: turunan nol pada titik ekstrem.
+%
+% 4.7 Latihan turunan
+%
+% Soal D1: titik kritis dan jenis ekstrem
+%
+% % latex: Tentukan titik kritis $f(x)=x^3-3x^2+2$, jenis ekstremnya, dan titik beloknya.
+>function f(x) &= x^3-3*x^2+2; $diff(f(x),x), $solve(diff(f(x),x)=0,x), $diff(f(x),x,2)
+>plot2d(["f(x)","diff(f(x),x)"],-1.5,3.5,color=[blue,red]):
+% f'(x) = 3x² − 6x
+%
+% x = 0 atau x = 2
+%
+% f''(x) = 6x − 6
+ %image% EMT4Kalkulus-020.png
+% Penjelasan hasil: f′(x) = 3x(x−2) = 0menghasilkan x = 0 dan x = 2.f″(0) =  − 6 < 0sehingga (0, 2) maksimum
+% lokal; f″(2) = 6 > 0 sehingga (2, −2) minimum lokal.f″(x) = 0dix = 1, titik belok (1, 0): kurva berubah dari
+% cekung ke bawah menjadi cekung ke atas.
+%
+% Soal D2: ekstrem fungsi eksponensial
+%
+% % latex: Tentukan ekstrem $f(x)=x\,e^{-x}$ untuk $x\ge 0$.
+>function f(x) &= x*exp(-x); $diff(f(x),x)
+>xm=solve("diff(f(x),x)",0.5,0)
+>f(xm)
+% f'(x) = (1 − x) e^{−x}
+%
+% xm = 1
+%
+% 0.367879441171
+ %image% EMT4Kalkulus-021.png
+% Penjelasan hasil: f′(x) = (1−x)e^(−x)bernilai 0 di x = 1. Untuk x < 1 turunan positif (naik), untuk x > 1
+% negatif (turun), sehingga maksimum di (1, 1/e) ≈ (1; 0,3679). Grafik menanjak lalu menurun mendekati sumbu-x.
+%
+% Soal D3: garis singgung
+%
+% % latex: Tentukan garis singgung $y=\sin x$ di titik $x=\pi/4$ dan gambarlah.
+>x0=pi/4; m=cos(x0); c=sin(x0);
+>plot2d("sin(x)",-0.5,3.5); plot2d("c+m*(x-x0)",>add,style="--",color=red); plot2d(x0,c,>points,>add):
+% m = 0.707106781187
+%
+% c = 0.707106781187
+ %image% EMT4Kalkulus-022.png
+% Penjelasan hasil: Kemiringan $m = cos(\pi/4) = \sqrt{}2/2 \approx 0,7071$ dan titik singgung $\left(
+% \pi/4,\sqrt{}2/2 \right).$ Garis singgung:$y = \sqrt{}2/2 + \left( \sqrt{}2/2 \right)(x - \pi/4)$. Garis
+% menyentuh kurva hanya di titik itu dan berada di atas kurva sebelum puncak (kurva cekung ke bawah).
+%
+% Soal D4: optimasi (kotak tanpa tutup)
+%
+% % latex: Dari karton persegi $12\times12$ dipotong persegi sisi $x$ di tiap sudut untuk membuat kotak tanpa
+% tutup.
+%
+% % latex: Tentukan $x$ yang memaksimumkan volume $V(x)=x(12-2x)^2$.
+>function V(x) &= x*(12-2*x)^2; $diff(V(x),x), $solve(diff(V(x),x)=0,x)
+>V(2)
+>plot2d("V(x)",0,6):
+% V'(x) = (12 − 2x)(12 − 6x) → x = 2 atau x = 6
+%
+% 128
+ %image% EMT4Kalkulus-023.png
+% Penjelasan hasil: V′(x) = (12−2x)² − 4x(12−2x) = (12−2x)(12−6x). Akar x = 6 menghasilkan volume 0 (tidak
+% mungkin), sedangkan x = 2 memberi volume maksimum 2·8² = 128 satuan volume. Grafik berbentuk bukit dengan
+% puncak (2, 128) pada selang [0, 6].
+%
+% 5.  Integral
+%
+% 5.1 Landasan teori
+%
+% Antiturunan (integral tak tentu) Fdari fmemenuhi F′(x) = f(x),ditulis∫f(x)dx = F(x) + C. Integral tentu
+% didefinisikan sebagai limit jumlah Riemann:
+%
+% ∫ₐᵇf(x)dx = lim_(n → ∞)Σf(xᵢ*)Δx, Δx = (b−a)/n
+%
+% Teorema Dasar Kalkulus menghubungkan keduanya: bila F′ = f maka
+%
+% ∫ₐᵇf(x)dx = F(b) − F(a)
+%
+% Integral tentu dari fungsi tak negatif adalah luas daerah di bawah kurva. Beberapa fungsi (misalnya
+% e^(−x²), x^(x), sinx² ) tidak memiliki antiturunan elementer; integral tentunya hanya dapat dihampiri secara
+% numerik (aturan trapesium, Simpson, kuadratur Gauss, Romberg).
+%
+% Fungsi integrate dipakai untuk integral tentu maupun tak tentu. Integral tak tentu (simbolik) dikerjakan
+% Maxima; integral tentu numerik memakai algoritma kuadratur EMT (misalnya integrate$("f",a,b)$dan romberg).
+%
+% 5.2 Integral tak tentu dan tentu sederhana
+>$showev('integrate(x^n,x))
+>$showev('integrate(1/(1+x),x))
+>$showev('integrate(1/(1+x^2),x))
+>$showev('integrate(1/sqrt(1-x^2),x))
+% Answering "Is n equal to -1?" with "no"
+%
+% ∫ x^n dx = x^{n+1}/(n+1)
+%
+% ∫ 1/(x+1) dx = log(x + 1)
+%
+% ∫ 1/(x²+1) dx = arctan x
+%
+% ∫ 1/√(1−x²) dx = arcsin x
+%
+% Penjelasan hasil: Maxima menanyakan "Is n equal to −1?" dan dijawab otomatis "no" karena rumus = hanya berlaku
+% untuk n ≠ −1 (untuk n = −1 hasilnya ln|x|). Tiga integral berikutnya adalah antiturunan baku; hasilnya dapat
+% diperiksa dengan menurunkannya kembali.
+>$showev('integrate(sin(x),x,0,pi))
+>plot2d("sin(x)",0,2*pi):
+>$showev('integrate(sin(x),x,a,b))
+>$showev('integrate(x^n,x,a,b))
+% ∫₀^π sin x dx = 2
+%
+% ∫ₐᵇ sin x dx = cos a − cos b
+%
+% Answering "Is n positive, negative or zero?" with "positive"
+%
+% ∫ₐᵇ x^n dx = b^{n+1}/(n+1) − a^{n+1}/(n+1)
+ %image% EMT4Kalkulus-024.png
+% Penjelasan hasil: ∫₀^(π)sinxdx = [ − cosx]₀^(π) = 1 + 1 = 2: luas satu "bukit" sinus. Pada [π, 2π] kurva
+% berada di bawah sumbu-x sehingga integral tentunya −2 (total [0, 2π] adalah 0). Rumus umumnya cos a − cos b.
+>$showev('integrate(x^2*sqrt(2*x+1),x))
+>$showev('integrate(x^2*sqrt(2*x+1),x,0,2))
+>$ratsimp(%)
+% ∫ x²√(2x+1) dx = (2x+1)^{7/2}/28 − (2x+1)^{5/2}/10 + (2x+1)^{3/2}/12
+%
+% ∫₀² x²√(2x+1) dx = 2·5^{5/2}/21 − 2/105
+%
+% = (2·5^{7/2} − 2)/105
+%
+% Penjelasan hasil: Dengan substitusi u = 2x + 1(x=(u−1)/2,dx=du/2), integral berubah menjadi bentuk pangkat
+% u^(k/2). Nilai tentunya(2⋅5^(7/2)−2)/105 ≈ 5, 3049 (diperiksa numerik: 5,30492).
+>$showev('integrate((sin(sqrt(x)+a)*E^sqrt(x))/sqrt(x),x,0,pi^2))
+>$factor(%)
+% ∫₀^{π²} sin(√x + a) e^{√x}/√x dx = (−e^π − 1) sin a + (e^π + 1) cos a
+%
+% = (−e^π − 1)(sin a − cos a)
+%
+% Penjelasan hasil: Substitusi $u = \sqrt{}x\left( dx/\sqrt{}x = 2du \right)$mengubahnya menjadi
+% 2∫₀^(π)sin (u+a)e^(u)du, yang dapat diselesaikan dengan integral parsial. Hasilnya diringkas oleh factor
+% menjadi  − (e^(π)+1)(sina−cosa).
+%
+% 5.3 Fungsi tanpa antiturunan elementer
+>function map f(x) &= E^(-x^2)
+>$showev('integrate(f(x),x))
+% E^(−x²)
+%
+% ∫ e^{−x²} dx = √π erf(x)/2
+%
+% Penjelasan hasil: Antiturunannya tidak elementer, melainkan fungsi galat (error function$)erf(x) = \left(
+% 2/\sqrt{}\pi \right)\int ₀^{x}e^{- t²}dt.$Karena itu teorema dasar kalkulus tidak dapat dipakai langsung untuk
+% batas berhingga; dipakai metode numerik (rumus kuadratur).
+%
+% Misalkan akan dihitung∫₀^(π)e^(−x²)dx. Integral ini dihampiri dengan jumlah luas persegi panjang di bawah
+% kurva (jumlah Riemann kanan dengan lebar 0,1):
+>x=0:0.1:pi-0.1; plot2d(x,f(x+0.1),>bar); plot2d("f(x)",0,pi,>add):
+ %image% EMT4Kalkulus-025.png
+>t &= makelist(a,a,0,pi-0.1,0.1); // t sebagai list untuk menyimpan nilai-nilai x
+>fx &= makelist(f(t[i]+0.1),i,1,length(t)); // simpan nilai-nilai f(x)
+>// jangan menggunakan x sebagai list, kecuali Anda pakar Maxima!
+>0.1*sum(f(x+0.1)) // cek langsung dengan perhitungan numerik EMT
+% ∫₀^π e^{−x²} dx ≈ 0.1·Σ fx[i] = 0.8362196102528469
+%
+% 0.836219610253
+%
+% Penjelasan hasil: Jumlah 32 persegi panjang yang masing-masing berlebar 0,1 menghampiri integral. Nilai
+% hampiran 0,83622; nilai sebenarnya adalah 0,886219 (integral dari 0 sampai π hampir sama dengan √π/2 =
+% 0,886227 karena sisa ekornya sangat kecil). Perbedaan 0,05 timbul karena persegi panjang (jumlah kanan) berada
+% di bawah kurva yang menurun. Perkecil lebar subinterval (misalnya 0,001) untuk hampiran lebih baik,
+% sebagaimana disarankan notebook.
+>$showev('integrate(f(x),x,0,inf))
+% $$\int ₀^{\infty}e^{- x²}dx = \sqrt{}\pi/2$$
+%
+% Penjelasan hasil: Pertanyaan notebook: tunjukkan kebenaran hasil itu. Misalkan I = ∫₀^(∞)e^(−x²)dx.Maka
+% I² = ∫₀^(∞)∫₀^(∞)e^(−(x²+y²))dxdy. Dalam koordinat kutub(x=rcosθ,y=rsinθ,dxdy=rdrdθ) pada kuadran pertama: $I²
+% = \int ₀^{\pi/2}\int ₀^{\infty}e^{- r²}rdrd\theta = (\pi/2) \cdot (1/2) = \pi/4.JadiI = \sqrt{}\pi/2 \approx
+% 0,8862,$sesuai hasil Maxima. Inilah "keajaiban" yang dimaksud notebook: batas tak hingga justru dapat dihitung
+% eksak, sedangkan batas berhingga tidak.
+>function f(x) &= x^x
+>$showev('integrate(f(x),x,0,1))
+>x=0:0.1:1-0.01; plot2d(x,f(x+0.01),>bar); plot2d("f(x)",0,1,>add):
+>t &= makelist(a,a,0,1-0.01,0.01);
+>fx &= makelist(f(t[i]+0.01),i,1,length(t));
+% ∫₀¹ x^x dx tidak dapat dihitung Maxima
+%
+% ∫₀¹ x^x dx ≈ 0.01·Σ fx[i] = 0.7834935879025506
+ %image% EMT4Kalkulus-026.png
+% Penjelasan hasil: Maxima tidak mampu menghitung ∫₀¹x^(x)dx. Dengan 100 persegi panjang lebar 0,01 diperoleh
+% 0,78349. Nilai yang lebih teliti (kuadratur Gauss) adalah 0,7834305107 sehingga hampiran tersebut cukup baik
+% (galat sekitar 6×10⁻⁵). Grafik batang pada gambar hampir berimpit dengan kurva.
+>function f(x) &= sin(3*x^5+7)^2
+>integrate(f,0,1)
+>&showev('integrate(f(x),x,0,1))
+>$showev('integrate(x*exp(-x),x,0,1)) // Integral tentu (eksak)
+% 0.542581176074
+%
+% (hasil simbolik panjang yang memuat fungsi gamma tak lengkap, gamma_incomplete)
+%
+% ∫₀¹ x e^{−x} dx = 1 − 2 e^{−1}
+%
+% Penjelasan hasil: Untuk f(x) = sin²(3x⁵ + 7), Maxima memberi bentuk eksak yang rumit dengan fungsi gamma tidak
+% lengkap; nilai numerik EMT adalah 0,5426 (integral dari 0 sampai 1). Sebaliknya
+% ∫₀¹xe^(−x)dx = [−(x+1)e^(−x)]₀¹ = 1 − 2/e ≈ 0, 2642(integral parsial).
+%
+% 6.  Aplikasi Integral Tentu
+%
+% 6.1 Luas daerah di antara dua kurva
+%
+% Bila f(x) ≥ g(x) pada [a, b], luas daerah di antara kedua kurva adalah ∫ₐᵇ[f(x)−g(x)]dx. Batas a dan b adalah
+% absis titik potong kedua kurva.
+>plot2d("x^3-x",-0.1,1.1); plot2d("-x^2",>add); ...
+>b=solve("x^3-x+x^2",0.5); x=linspace(0,b,200); xi=flipx(x); ...
+>plot2d(x|xi,x^3-x|-xi^2,>filled,style="|",fillcolor=1,>add): // Plot daerah antara 2 kurva
+ %image% EMT4Kalkulus-027.png
+>a=solve("x^3-x+x^2",0), b=solve("x^3-x+x^2",1) // absis titik-titik potong kedua kurva
+>integrate("(-x^2)-(x^3-x)",a,b) // luas daerah yang diarsir
+% 0
+%
+% 0.61803398875
+%
+% 0.0758191713542
+>a &= solve((-x^2)-(x^3-x),x); $a // menentukan absis titik potong kedua kurva secara eksak
+>$showev('integrate(-x^2-x^3+x,x,0,(sqrt(5)-1)/2)) // Nilai integral secara eksak
+>$float(%)
+% [x = (−√5 − 1)/2, x = (√5 − 1)/2, x = 0]
+%
+% ∫₀^{(√5−1)/2} (−x³ − x² + x) dx = (13 − 5^{3/2})/24
+%
+% = 0.07581917135421037
+%
+% Penjelasan hasil: Kurva y = x³ − x dan y = −x² berpotongan di x³ + x² − x = 0, yaitu x(x² + x − 1) = 0 dengan
+% akar 0, (√5 − 1)/2 ≈ 0,618 (rasio emas − 1), dan (−√5 − 1)/2. Di antara 0 dan 0,618, kurva −x² berada di atas
+% x³ − x, sehingga luas = $\int( - x² - x³ + x)dx = \left( 13 - 5\sqrt{}5 \right)/24 \approx
+% 0,07582.$Perhitungan numerik EMT (0,0758191713542) sama dengan nilai eksak.
+%
+% 6.2 Panjang kurva
+%
+% Panjang kurva parametrik (x(t), y(t)) untuk $a \leq t \leq b:S = \int ₐᵇ\sqrt{}\left( x'(t)² + y'(t)²
+% \right)dt$. Untuk kurva$y = f(x):S = \int ₐᵇ\sqrt{}\left( 1 + f'(x)² \right)dx.$ Untuk kurva kutub
+% r = r(θ) : x = rcosθ, y = rsinθ, lalu dipakai rumus parametrik.
+%
+% Soal: hitung panjang kurva berikut dan luas daerah di dalamnya.
+%
+% γ(t) = (r(t)cost,r(t)sint), r(t) = 1 + sin(3t)/2, 0 ≤ t ≤ 2π
+>t=linspace(0,2pi,1000); r=1+sin(3*t)/2; x=r*cos(t); y=r*sin(t); ...
+>plot2d(x,y,>filled,fillcolor=red,style="/",r=1.5): // Kita gambar kurvanya terlebih dahulu
+ %image% EMT4Kalkulus-028.png
+>function r(t) &= 1+sin(3*t)/2; $'r(t)=r(t)
+>function fx(t) &= r(t)*cos(t); $'fx(t)=fx(t)
+>function fy(t) &= r(t)*sin(t); $'fy(t)=fy(t)
+>function ds(t) &= trigreduce(radcan(sqrt(diff(fx(t),t)^2+diff(fy(t),t)^2))); $'ds(t)=ds(t)
+>$integrate(ds(x),x,0,2*pi) //panjang (keliling) kurva
+>integrate("ds(x)",0,2*pi)
+% r(t) = sin(3t)/2 + 1
+%
+% fx(t) = cos t (sin(3t)/2 + 1)
+%
+% fy(t) = sin t (sin(3t)/2 + 1)
+%
+% ds(t) = √(4 cos(6t) + 4 sin(3t) + 9)/2
+%
+% (1/2) ∫₀^{2π} √(4 cos 6x + 4 sin 3x + 9) dx (Maxima gagal menghitung eksak)
+%
+% 9.0749467823
+%
+% Penjelasan hasil: Kurva berbentuk daun semanggi tiga kelopak (r berubah antara 0,5 dan 1,5 dengan frekuensi
+% 3). Elemen panjang ds(t) disederhanakan Maxima, tetapi integralnya tidak dapat dihitung eksak; dengan
+% integrate numerik EMT diperoleh panjang kurva 9,0749. (Luas daerahnya dapat dihitung dengan
+% A = ½∫r²dθ = ½∫₀^(2π)(1+sin3θ/2)²dθ = ½(2π+π/4) = 9π/8 ≈ 3, 5343.)
+%
+% 6.3 Spiral logaritmik
+%
+% x = e^(at)cost, y = e^(at)sint
+>a=0.1; plot2d("exp(a*x)*cos(x)","exp(a*x)*sin(x)",r=2,xmin=0,xmax=2*pi):
+>&kill(a) // hapus expresi a
+>function fx(t) &= exp(a*t)*cos(t); function fy(t) &= exp(a*t)*sin(t);
+>function df(t) &= trigreduce(radcan(sqrt(diff(fx(t),t)^2+diff(fy(t),t)^2))); $'df(t)=df(t)
+>S &=integrate(df(t),t,0,2*%pi); $S // panjang kurva (spiral)
+>S(a=0.1) // Panjang kurva untuk a=0.1
+% fx(t) = e^{at} cos t
+%
+% fy(t) = e^{at} sin t
+%
+% df(t) = √(a² + 1) e^{at}
+%
+% S = √(a²+1) (e^{2πa}/a − 1/a)
+%
+% 8.78817491636
+ %image% EMT4Kalkulus-029.png
+% Penjelasan hasil: Spiral berputar keluar satu putaran dari (1, 0). Elemen panjang $\sqrt{}(a² +
+% 1)e^{at}$sederhana sehingga panjangnya eksak:$S = \sqrt{}(a² + 1)\left( e^{2\pi a} - 1 \right)/a$. Untuk$a =
+% 0,1:\sqrt{}1,01 \cdot \left( e^{0,2\pi} - 1 \right)/0,1 \approx 8,788.$
+%
+% Soal notebook: tunjukkan bahwa keliling lingkaran berjari-jari r adalah K = 2πr.Jawab: lingkaran
+% x = rcost, y = rsint, 0 ≤ t ≤ 2π.x′ =  − rsint, y′ = rcost sehingga $\sqrt{}(x'² + y'²) = r.MakaK = \int
+% ₀^{2\pi}rdt = 2\pi r.$
+%
+% 6.4 Panjang parabola dan hampiran dengan ruas garis
+>plot2d("x^2",xmin=-1,xmax=1):
+>$showev('integrate(sqrt(1+diff(x^2,x)^2),x,-1,1))
+>$float(%)
+% ∫₋₁¹ √(4x² + 1) dx = (asinh 2 + 2√5)/2
+%
+% = 2.957885715089195
+ %image% EMT4Kalkulus-030.png
+>x=-1:0.2:1; y=x^2; plot2d(x,y); ...
+> plot2d(x,y,points=1,style="o#",add=1):
+>i=1:cols(x)-1; sum(sqrt((x[i+1]-x[i])^2+(y[i+1]-y[i])^2))
+% 2.95191957027
+ %image% EMT4Kalkulus-031.png
+% Penjelasan hasil: Panjang eksak parabola y = x² dari x = −1 sampai 1 adalah (asinh 2 + 2√5)/2 ≈ 2,9579. Jumlah
+% panjang 10 ruas garis yang menghubungkan titik-titik pada parabola adalah 2,9519 (sedikit lebih kecil karena
+% ruas garis memotong "jalan pintas"). Jika jarak antartitik diperkecil (0,1; 0,05; 0,01, ...) hasilnya
+% mendekati nilai eksak.
+%
+% 6.5 Kurva dalam koordinat Kartesius implisit (folium Descartes)
+%
+% x³ + y³ − 3xy = 0
+>z &= x^3+y^3-3*x*y; $z
+>plot2d(z,r=2,level=0,n=100):
+>plot2d(z,a=0,b=2,c=0,d=2,level=[-10;0],n=100,contourwidth=3,style="/"):
+% z = y³ − 3xy + x³
+ %image% EMT4Kalkulus-032.png
+ %image% EMT4Kalkulus-033.png
+>$z with y=l*x, sol &= solve(%,x); $sol
+>function f(l) &= rhs(sol[1]); $'f(l)=f(l)
+>plot2d(&f(x),&x*f(x),xmin=-0.5,xmax=2,a=0,b=2,c=0,d=2,r=1.5):
+% sol = [x = 3l/(l³+1), x = 0]
+%
+% f(l) = 3l/(l³ + 1)
+ %image% EMT4Kalkulus-034.png
+% Penjelasan hasil: Dengan substitusi y = l x (garis melalui titik asal dengan kemiringan l), persamaan menjadi
+% x³(1 + l³) − 3l x² = 0 sehingga x = 3l/(1 + l³) dan y = l x. Ini memberikan representasi parametrik kurva:
+% (f(l), l·f(l)). Gambar menunjukkan "daun" di kuadran pertama (folium) serta dua cabang yang membuka ke arah
+% asimtot x + y + 1 = 0.
+%
+% Elemen panjang kurva: $ds = \sqrt{}\left( f'(l)² + \left( lf'(l) + f(l) \right)² \right).$
+>function ds(l) &= ratsimp(sqrt(diff(f(l),l)^2+diff(l*f(l),l)^2)); $'ds(l)=ds(l)
+>$integrate(ds(l),l,0,1)
+>2*integrate("ds(x)",0,1)
+>2*romberg(&ds(x),0,1)// perintah Euler lain untuk menghitung nilai hampiran integral yang sama
+% ds(l) = √(9l⁸ + 36l⁶ − 36l⁵ − 36l³ + 36l² + 9) / √(l¹² + 4l⁹ + 6l⁶ + 4l³ + 1)
+%
+% (Maxima tidak dapat menghitung integralnya secara eksak)
+%
+% 4.91748872168
+%
+% 4.91748872168
+%
+% Penjelasan hasil: Karena daun kurva simetris terhadap garis y = x, integral cukup dihitung untuk l dari 0
+% sampai 1 lalu dikali 2: panjang daun ≈ 4,9175. romberg (metode Romberg) memberi nilai yang sama dengan
+% integrate.
+>function panjangkurva(fx,fy,a,b) ...
+% $ds=mxm("sqrt(diff(@fx,x)^2+diff(@fy,x)^2)");
+%
+% $return romberg(ds,a,b);
+%
+% $endfunction
+>panjangkurva("x","x^2",-1,1) // cek untuk menghitung panjang kurva parabola sebelumnya
+>2*panjangkurva(mxm("f(x)"),mxm("x*f(x)"),0,1) // cek contoh terakhir, bandingkan hasilnya!
+% 2.95788571509
+%
+% 4.91748872168
+%
+% Penjelasan hasil: Fungsi panjangkurva(fx,fy,a,b) memanggil Maxima untuk menurunkan fx dan fy lalu
+% mengintegralkan secara numerik dengan Romberg. Hasil untuk parabola (2,95788571509) sama dengan nilai eksak di
+% atas, dan hasil untuk folium sama dengan sebelumnya.
+>plot2d("x*cos(x)","x*sin(x)",xmin=0,xmax=2*pi,square=1):
+>panjangkurva("x*cos(x)","x*sin(x)",0,2*pi)
+% 21.2562941482
+ %image% EMT4Kalkulus-035.png
+>&kill(ds,x,fx,fy)
+>function ds(fx,fy) &&= sqrt(diff(fx,x)^2+diff(fy,x)^2)
+>sol &= ds(x*cos(x),x*sin(x)); $sol // Kita gunakan untuk menghitung panjang kurva terakhir di atas
+>$sol | trigreduce | expand, $integrate(%,x,0,2*pi), %()
+% ds(fx,fy) = sqrt(diff(fy,x)² + diff(fx,x)²)
+%
+% sol = √((cos x − x sin x)² + (sin x + x cos x)²)
+%
+% (asinh(2π) + 2π √(4π² + 1))/2
+%
+% 21.2562941482
+%
+% Penjelasan hasil: Spiral Archimedes r = θ pada 0 ≤ θ ≤ 2π berpanjang eksak $\left( asinh(2\pi) +
+% 2\pi\sqrt{}(4\pi ² + 1) \right)/2 \approx 21,2563,$sama dengan hasil numerik. Fungsi ds dengan &&= adalah
+% fungsi simbolik murni yang menerima ekspresi sebagai argumen.
+>plot2d("3*x^2-1","3*x^3-1",xmin=-1/sqrt(3),xmax=1/sqrt(3),square=1):
+>sol &= radcan(ds(3*x^2-1,3*x^3-1)); $sol
+>$showev('integrate(sol,x,0,1/sqrt(3))), $2*float(%) // panjang kurva di atas
+% sol = 3 x √(9x² + 4)
+%
+% 6.0 ∫₀^{0.57735} x √(9x² + 4) dx = 2.337835372767141
+ %image% EMT4Kalkulus-036.png
+% Penjelasan hasil: Kurva (3x² − 1, 3x³ − 1) berbentuk "bibir" yang bertemu di titik (−1,−1). $ds =
+% 3x\sqrt{}(9x² + 4)$sehingga panjang = $2\int ₀^{1/\sqrt{}3}3x\sqrt{}(9x² + 4)dx \approx 2,3378.$
+%
+% 6.6 Sikloid
+%
+% Sikloid adalah lintasan sebuah titik pada lingkaran jari-jari r yang berguling pada permukaan datar. Pusat
+% lingkaran pada saat t adalah (rt, r) dan posisi titik (mula-mula (0,0)) adalah:
+%
+% (x,y) = (r(t−sint),r(1−cost))
+>x &= r*(t-sin(t))
+>y &= r*(1-cos(t))
+>ex &= x-sin(x); ey &= 1-cos(x); aspect(1);
+>plot2d(ex,ey,xmin=0,xmax=4pi,square=1); ...
+> plot2d("2+cos(x)","1+sin(x)",xmin=0,xmax=2pi,>add,color=blue); ...
+> plot2d([2,ex(2)],[1,ey(2)],color=red,>add); ...
+> plot2d(ex(2),ey(2),>points,>add,color=red); ...
+> plot2d("2pi+cos(x)","1+sin(x)",xmin=0,xmax=2pi,>add,color=blue); ...
+> plot2d([2pi,ex(2pi)],[1,ey(2pi)],color=red,>add); ...
+> plot2d(ex(2pi),ey(2pi),>points,>add,color=red):
+% x = r (t − sin t)
+%
+% y = r (1 − cos t)
+ %image% EMT4Kalkulus-037.png
+>ds &= radcan(sqrt(diff(ex,x)^2+diff(ey,x)^2)); $ds=trigsimp(ds) // elemen panjang kurva sikloid
+>ds &= trigsimp(ds); $ds
+>$showev('integrate(ds,x,0,2*pi)) // hitung panjang sikloid satu putaran penuh
+>integrate(mxm("ds"),0,2*pi) // hitung secara numerik
+>romberg(mxm("ds"),0,2*pi) // cara lain hitung secara numerik
+% √(sin²x + cos²x − 2 cos x + 1) = √(2 − 2 cos x)
+%
+% √(2 − 2 cos x)
+%
+% ∫₀^{2π} √(2 − 2 cos x) dx = 8
+%
+% 8
+%
+% 8
+%
+% Penjelasan hasil: Lingkaran biru adalah lingkaran saat t = 0 (sudah di bawah), π/2, dan 2π; titik merah adalah
+% posisi titik pada lingkaran. $\sqrt{}(2 - 2cost) = 2sin(t/2)$untuk 0 ≤ t ≤ 2π sehingga panjang satu busur
+% sikloid  = ∫₀^(2π)2sin(t/2)dt = 8(untukr=1),atau 8r secara umum. Ini lebih panjang daripada keliling lingkaran
+% 2π ≈ 6,28.
+%
+% 7.  Kurvatur (Kelengkungan) Kurva
+%
+% Kelengkungan kurva diferensiabel di titik P didefinisikan melalui lingkaran oskulasi, yaitu lingkaran yang
+% melalui P dan paling baik memperkirakan kurva di sekitar P. Pusat dan jari-jari kelengkungan di P adalah pusat
+% dan jari-jari lingkaran oskulasi. Kelengkungan adalah kebalikan jari-jari kelengkungan:
+%
+% κ = 1/R
+%
+% % image: Osculating.png
+ %image% EMT4Kalkulus-038.png
+% Penjelasan hasil: Gambar: kurva C, titik P, garis singgung (biru), lingkaran oskulasi (biru) berjari-jari R,
+% dan vektor R (merah) menuju pusat kelengkungan. Setiap lingkaran berjari-jari R memiliki kurvatur 1/R di
+% setiap titiknya.
+%
+% 7.1 Definisi dengan fungsi parametrik panjang kurva
+%
+% Setiap kurva diferensiabel dapat dinyatakan dengan persamaan parametrik terhadap panjang kurva $s:\gamma(s) =
+% \left( x(s),y(s) \right)dengan\|\gamma'(s)\| = \sqrt{}\left( x'(s)² + y'(s)² \right) = 1$. Vektor singgung
+% satuan T(s) = (x′(s),y′(s)).Karena T ⋅ T = 1 (konstan), T′ ⋅ T = 0, sehingga T' tegak lurus T (normal) dan
+% menuju pusat kurvatur. Kurvatur:
+%
+% $$\kappa(s) = \| T'(s)\| = \|\gamma''(s)\| = \sqrt{}\left( x''(s)² + y''(s)² \right),R(s) = 1/\kappa(s)$$
+%
+% Bilangan riil k(s) =  ± κ(s)disebut kelengkungan bertanda.
+%
+% Contoh: kurvatur lingkaran x = rcost, y = rsint.
+>fx &= r*cos(t); fy &=r*sin(t);
+>&assume(t>0,r>0); s &=integrate(sqrt(diff(fx,t)^2+diff(fy,t)^2),t,0,t); s // panjang busur lingkaran (s)
+>&kill(s); fx &= r*cos(s/r); fy &=r*sin(s/r); // definisi ulang terhadap s dengan substitusi t=s/r
+>k &= trigsimp(sqrt(diff(fx,s,2)^2+diff(fy,s,2)^2)); $k // nilai kurvatur lingkaran
+% s = r t
+%
+% k = 1/r
+%
+% Penjelasan hasil: Panjang busur lingkaran adalah s = rt, sehingga t = s/r.Dengan
+% γ(s) = (rcos(s/r),rsin(s/r)), γ″(s) =  − (1/r)(cos(s/r),sin(s/r)) yang bernorma 1/r. Jadi kurvatur lingkaran
+% adalah 1/r (konstan), sesuai definisi.
+%
+% 7.2 Kurvatur kurva parametrik umum
+%
+% Misalkan x = x(t), y = y(t)terdiferensialkan dua kali. Kurvatur didefinisikan κ = dφ/ds, dengan φsudut
+% kemiringan garis singgung dan s panjang kurva. Karenatanφ = y′/x′, diperoleh sec ²φ ⋅ dφ/dt = (x′y″−x″y′)/x′².
+% Dengansec²φ = 1 + tan²φ = (x′²+y′²)/x′² didapat dφ/dt = (x′y″−x″y′)/(x′²+y′²).Karena$\ ds/dt = \sqrt{}(x'² +
+% y'²):$
+%
+% κ(t) = [x′(t)y″(t)−x″(t)y′(t)]/(x′(t)²+y′(t)²)^(3/2)
+%
+% Untuk kurva kutub x = r(θ)cosθ, y = r(θ)sinθ, rumus kurvaturnya (perbaikan: penyebut notebook tertulis
+% r′² + r′²;yang benar r² + r′²):
+%
+% κ(θ) = [r(θ)²+2r′(θ)²−r(θ)r″(θ)]/(r(θ)²+r′(θ)²)^(3/2)
+%
+% Contoh: lingkaran
+% x = rcost, y = rsint : x′y″ − x″y′ = r²(sin²t+cos²t) = r²dan(x′²+y′²)^(3/2) = r³, jadiκ = 1/r. Kurva y = f(x)
+% dapat dinyatakan x = t, y = f(t)(x′=1,x″=0) sehingga κ = f″/(1+f′²)^(3/2).
+>function f(x) &= a*x^2+b*x+c; $y=f(x)
+>function k(x) &= (diff(f(x),x,2))/(1+diff(f(x),x)^2)^(3/2); $'k(x)=k(x) // kelengkungan parabola
+% y = a x² + b x + c
+%
+% k(x) = 2a / ((2a x + b)² + 1)^{3/2}
+%
+% Penjelasan hasil: Untuk parabola y = ax² + bx + c, f′ = 2ax + bdanf″ = 2a sehingga kurvatur
+% 2a/((2ax+b)²+1)^(3/2).Kurvatur maksimum terjadi di puncak (f' = 0), yaitu 2a.
+>function f(x) &= x^2+x+1; $y=f(x) // plot kelengkungan parabola untuk a=b=c=1
+>function k(x) &= (diff(f(x),x,2))/(1+diff(f(x),x)^2)^(3/2); $'k(x)=k(x)
+>plot2d(["f(x)", "k(x)"],-2,1, color=[blue,red]); plot2d("1/k(x)",-1.5,1,color=green,>add); ...
+>plot2d("-1/2+1/k(-1/2)*cos(x)","5/4+1/k(-1/2)*sin(x)",xmin=0,xmax=2pi,>add,color=blue):
+% y = x² + x + 1
+%
+% k(x) = 2 / ((2x + 1)² + 1)^{3/2}
+ %image% EMT4Kalkulus-039.png
+% Penjelasan hasil: Puncak parabola y = x² + x + 1 berada di (−1/2, 3/4) dengan kurvatur k = 2 dan jari-jari
+% kelengkungan 1/k = 1/2, sehingga pusat lingkaran oskulasi adalah (−1/2, 3/4 + 1/2) = (−1/2, 5/4). Pada gambar:
+% kurva biru adalah parabola, kurva merah kurvatur k(x) (berpuncak 2 di x = −1/2 lalu mengecil ke 0), kurva
+% hijau jari-jari kelengkungan 1/k(x) (minimum 1/2 di puncak dan membesar), dan lingkaran biru berjari-jari 1/2
+% menyinggung parabola di puncak.
+%
+% 7.3 Kurvatur kurva implisit
+%
+% Untuk kurva F(x,y) = 0berlaku F_(x)dx + F_(y)dy = 0 sehingga dy/dx =  − F_(x)/F_(y). Kurvaturnya:
+%
+% κ = (F_(y)²F_(x)x−2F_(x)F_(y)F_(x)y+F_(x)²F_(y)y)/(F_(x)²+F_(y)²)^(3/2)
+>function F(x,y) &=a*x^2+b*x+c-y; $F(x,y)
+>Fx &= diff(F(x,y),x), Fxx &=diff(F(x,y),x,2), Fy &=diff(F(x,y),y), Fxy &=diff(diff(F(x,y),x),y), Fyy &=diff(F(x,y),y,2)
+>function k(x) &= (Fy^2*Fxx-2*Fx*Fy*Fxy+Fx^2*Fyy)/(Fx^2+Fy^2)^(3/2); $'k(x)=k(x) // kurvatur parabola tersebut
+% F = −y + a x² + b x + c
+%
+% Fx = 2 a x + b
+%
+% Fxx = 2 a
+%
+% Fy = −1
+%
+% Fxy = 0
+%
+% Fyy = 0
+%
+% k(x) = 2a / ((2a x + b)² + 1)^{3/2}
+%
+% Penjelasan hasil: Hasilnya sama dengan kurvatur parabola yang dihitung dari persamaan y = f(x). Memang
+% F_(y) =  − 1, F_(x)y = F_(y)y = 0,sehingga rumus implisit menjadi
+% F_(y)²F_(x)x/(F_(x)²+F_(y)²)^(3/2) = 2a/((2ax+b)²+1)^(3/2).
+%
+% 7.4 Latihan kurvatur
+%
+% Soal C1: kurvatur elips
+%
+% % latex: Tentukan kurvatur elips $x=3\cos t,\ y=2\sin t$ di titik $(3,0)$ dan lingkaran oskulasinya.
+>fx &= 3*cos(t); fy &= 2*sin(t);
+>k &= (diff(fx,t)*diff(fy,t,2)-diff(fx,t,2)*diff(fy,t))/(diff(fx,t)^2+diff(fy,t)^2)^(3/2); $'k(t)=k
+>k(t=0), 1/k(t=0)
+% k(t) = 6 / (9 sin²t + 4 cos²t)^{3/2}
+%
+% 0.75
+%
+% 1.33333333333
+ %image% EMT4Kalkulus-040.png
+% Penjelasan hasil: Dengan x′ =  − 3sint, y′ = 2cost, x″ =  − 3cost, y″ =  − 2sint:pembilang
+% x′y″ − x″y′ = 6sin²t + 6cos²t = 6. Di t = 0: penyebut (4)^(3/2) = 8sehingga κ = 6/8 = 3/4 dan R = 4/3 (sama
+% dengan b²/a = 4/3). Lingkaran oskulasi berpusat di (3 − 4/3, 0) = (5/3, 0). Elips paling melengkung di ujung
+% sumbu mayor (κ=a/b²=0,75)dan paling landai di ujung sumbu minor (κ=b/a²=2/9≈0,222).
+%
+% Soal C2: kurvatur y = x³
+%
+% % latex: Tentukan kurvatur $y=x^3$ dan hitung nilainya di $x=1$.
+>function f(x) &= x^3; function k(x) &= diff(f(x),x,2)/(1+diff(f(x),x)^2)^(3/2); $'k(x)=k(x)
+>k(1), 1/k(1)
+>plot2d(["f(x)","k(x)"],-1.5,2,color=[blue,red]):
+% k(x) = 6x / (9x⁴ + 1)^{3/2}
+%
+% 0.189736659610
+%
+% 5.27046276695
+ %image% EMT4Kalkulus-041.png
+% Penjelasan hasil: f' = 3x² dan f'' = 6x sehingga κ(x) = 6x/(1+9x⁴)^(3/2).Dix = 1 : 6/10^(3/2) ≈ 0, 1897dan
+% jari-jari kelengkungan ≈ 5,27. Kurvatur nol di x = 0 (titik belok, kurva lurus sesaat), positif untuk x > 0
+% (cekung ke atas), negatif untuk x < 0 (cekung ke bawah), dan mengecil menuju 0 untuk |x| besar.
+%
+% 8.  Latihan Integral dan Aplikasinya
+%
+% Soal I1: jumlah Riemann
+%
+% % latex: Hampiri luas di bawah $y=x^2$ pada $[0,3]$ dengan jumlah Riemann kiri dan kanan untuk
+% $n=10,100,1000$.
+>function f(x) := x^2; ...
+>for n=[10,100,1000]; dx=3/n; k=0:n-1; ...
+> printf("%5d %10.4f %10.4f",n,sum(f(k*dx))*dx,sum(f((k+1)*dx))*dx); end; ...
+>integrate("x^2",0,3)
+% 10 7.6950 10.3950
+%
+% 100 8.8655 9.1354
+%
+% 1000 8.9865 9.0135
+%
+% 9
+ %image% EMT4Kalkulus-042.png
+% Penjelasan hasil: Jumlah kiri selalu di bawah dan jumlah kanan di atas nilai sebenarnya (9) karena x² naik
+% pada [0, 3]. Keduanya mendekati 9 seiring n membesar: selisihnya 2,7 (n = 10), 0,27 (n = 100), dan 0,027 (n =
+% 1000), yaitu 27/n. Nilai eksak ∫₀³x²dx = 27/3 = 9.
+%
+% Soal I2: luas daerah di antara dua kurva
+%
+% % latex: Hitung luas daerah yang dibatasi $y=x^2$ dan $y=2x$.
+>solve("x^2-2*x",1), solve("x^2-2*x",3)
+>integrate("2*x-x^2",0,2)
+>$showev('integrate(2*x-x^2,x,0,2))
+% 0
+%
+% 2
+%
+% 1.33333333333
+%
+% ∫₀² (2x − x²) dx = 4/3
+ %image% EMT4Kalkulus-043.png
+% Penjelasan hasil: Kedua kurva berpotongan di x = 0 dan x = 2. Pada selang itu garis y = 2x berada di atas
+% parabola, sehinggaluas = ∫₀²(2x−x²)dx = [x² − x³/3]₀² = 4 − 8/3 = 4/3 ≈ 1, 3333.
+%
+% Soal I3: volume benda putar
+%
+% % latex: Daerah di antara $y=x$ dan $y=x^2$ diputar terhadap sumbu-$x$. Hitung volumenya dengan metode cincin.
+%
+% % latex: $V=\pi\int_0^1\left(x^2-x^4\right)dx=\dfrac{2\pi}{15}$.
+>pi*integrate("x^2-x^4",0,1)
+>2*pi/15
+>// Latihan tambahan (Bab 6): y=sqrt(x), 0<=x<=4, diputar terhadap sumbu-x
+>pi*integrate("x",0,4), 8*pi
+% 0.418879020479
+%
+% 0.418879020479
+%
+% 25.1327412287
+%
+% 25.1327412287
+ %image% EMT4Kalkulus-044.png
+% Penjelasan hasil: Metode cincin: jari-jari luar y = x, jari-jari dalam
+% y = x².V = π∫₀¹(x²−x⁴)dx = π(1/3−1/5) = 2π/15 ≈ 0, 4189. Untuk y = √x pada [0, 4] diputar terhadap sumbu-x
+% (metode cakram), V = π∫₀⁴xdx = 8π ≈ 25, 13. Benda putar seperti ini dapat digambar dengan plot3d(...,
+% rotate=1) (lihat catatan Plot 3D).
+%
+% Soal I4: panjang busur
+%
+% % latex: Hitung panjang kurva $y=x^{3/2}$ dari $x=0$ sampai $x=4$.
+%
+% % latex: $S=\int_0^4\sqrt{1+\tfrac94 x}\,dx=\tfrac{8}{27}\left(10^{3/2}-1\right)$.
+>integrate("sqrt(1+9/4*x)",0,4)
+>8/27*(10^(3/2)-1)
+>panjangkurva("x","x^(3/2)",0,4)
+% 9.07341528939
+%
+% 9.07341528939
+%
+% 9.07341528939
+ %image% EMT4Kalkulus-045.png
+% Penjelasan hasil: y′ = (3/2)x^(1/2)sehingga 1 + y′² = 1 + 9x/4. Substitusi u = 1 + 9x/4
+% menghasilkanS = (8/27)[(1+9x/4)^(3/2)]₀⁴ = (8/27)(10^(3/2)−1) ≈ 9, 0734. Tiga cara (integrate, rumus eksak,
+% dan fungsi panjangkurva) menghasilkan angka yang sama. Panjang ini lebih besar daripada jarak lurus dari (0,0)
+% ke (4,8), yaitu √80 ≈ 8,944.
+%
+% Soal I5: integral yang tidak elementer
+%
+% % latex: Hampiri $\int_0^1\sin(x^2)\,dx$, $\int_0^1 e^{x^2}\,dx$, dan $\int_0^1 x^x\,dx$.
+>integrate("sin(x^2)",0,1), integrate("exp(x^2)",0,1), integrate("x^x",0,1)
+>romberg("sin(x^2)",0,1)
+% 0.310268301723
+%
+% 1.46265174591
+%
+% 0.78343051071
+%
+% 0.310268301723
+%
+% Penjelasan hasil: Ketiga fungsi tidak memiliki antiturunan elementer (sinx²dane^(x²)berkaitan dengan integral
+% Fresnel dan fungsi erfi), sehingga hanya dapat dihitung numerik. Hasil integrate dan romberg sama sampai 12
+% angka. Nilai ∫₀¹x^(x)dx ≈ 0, 7834305cocok dengan hampiran jumlah Riemann pada Bab 5 (0,78349).
+%
+% 9.  Barisan dan Deret
+%
+% 9.1 Landasan teori
+%
+% Barisan adalah fungsi dari bilangan asli ke bilangan real: a₁, a₂, a₃, …. Barisan konvergen ke L bila
+% limaₙ = L(n→∞); bila tidak, barisan divergen. Deret adalah jumlah suku-suku barisan: Σaₖ. Jumlah parsial
+% Sₙ = a₁ + … + aₙ; deret konvergen bila barisan jumlah parsial konvergen, dan limitnya disebut jumlah deret.
+%
+% Deret geometri Σa ⋅ rᵏ(k=0,1,…)konvergen ke a/(1 − r) bila |r| < 1, dan divergen bila |r| ≥ 1.
+%
+% Deret harmonik Σ 1/k divergen; deret-p Σ 1/kᵖ konvergen bila p > 1 (contoh: Σ1/k² = π²/6).
+%
+% Uji suku ke-n: bila aₙ tidak menuju 0 maka deret divergen.
+%
+% Barisan rekursif aₙ₊₁ = g(aₙ) yang konvergen ke L memenuhi L = g(L) (titik tetap).
+%
+% Barisan dapat didefinisikan di EMT dengan beberapa cara: vektor beraturan (titik dua ":"); perintah "sequence"
+% dan rumus suku ke-n; perintah "iterate" atau "niterate"; fungsi Maxima "create_list" atau "makelist" (barisan
+% simbolik); fungsi biasa dengan masukan vektor; fungsi rekursif. EMT menyediakan sum (jumlah semua elemen),
+% cumsum (jumlah kumulatif), dan differences (selisih berturutan).
+>1:10 // barisan sederhana
+>1:2:30
+% [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+%
+% [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29]
+%
+% Penjelasan hasil: a:b menghasilkan 1, 2, ..., 10; a:c:b menghasilkan barisan aritmetika dengan beda c (di sini
+% 1, 3, 5, ..., 29: 15 bilangan ganjil).
+%
+% 9.2 Iterasi dan barisan
+%
+% EMT menyediakan fungsi iterate("g(x)", x0, n) untuk melakukan iterasi x_(k + 1) = g(x_(k))dimulai dari x₀.
+% Contoh pertama menunjukkan pertumbuhan nilai awal 1000 dengan laju 5% selama 10 periode:
+>q=1.05; iterate("x*q",1000,n=10)'
+% 1000
+%
+% 1050
+%
+% 1102.5
+%
+% 1157.63
+%
+% 1215.51
+%
+% 1276.28
+%
+% 1340.1
+%
+% 1407.1
+%
+% 1477.46
+%
+% 1551.33
+%
+% 1628.89
+%
+% Penjelasan hasil: Barisan geometri: setiap suku adalah 1,05 kali suku sebelumnya, atau 1000·1,05ⁿ. Setelah 10
+% periode nilainya 1628,89 (bunga majemuk).
+%
+% Contoh berikutnya memperlihatkan bahaya menabung di bank: bunga tabungan 6% per tahun atau 0,5% per bulan
+% dipotong pajak 20%, dan biaya administrasi 10000 per bulan. Tabungan 1 juta yang tidak diambil akan habis
+% sekitar 10 tahun.
+>r=0.005; plot2d(iterate("(1+0.8*r)*x-10000",1000000,n=130)):
+ %image% EMT4Kalkulus-046.png
+% Penjelasan hasil: Setiap bulan saldo x menjadi (1 + 0,8·0,005)x − 10000 = 1,004x − 10000. Karena bunga bulanan
+% (0,004 × 1.000.000 = 4000) lebih kecil dari biaya 10000, saldo menurun dan makin cepat; setelah sekitar 130
+% bulan (± 10 tahun) saldo habis.
+>$solve(0.8*r*A-a,A), $% with [r=0.005, a=10]
+>function saldo(x,r,a) := round((1+0.8*r)*x-a,2);
+>iterate({{"saldo",0.005,10}},1000,n=6)
+>iterate({{"saldo",0.005,10}},2000,n=6)
+>iterate({{"saldo",0.005,10}},2500,n=6)
+>iterate({{"saldo",0.005,10}},3000,n=6)
+% A = 0.8... → [A = 2500.0]
+%
+% [1000, 994, 987.98, 981.93, 975.86, 969.76, 963.64]
+%
+% [2000, 1998, 1995.99, 1993.97, 1991.95, 1989.92, 1987.88]
+%
+% [2500, 2500, 2500, 2500, 2500, 2500, 2500]
+%
+% [3000, 3002, 3004.01, 3006.03, 3008.05, 3010.08, 3012.12]
+%
+% Penjelasan hasil: Saldo tetap bila 0,8 r A = a, yaitu A = a/(0,8 r) = 10/(0,004) = 2500 (ribu rupiah, yaitu
+% 2,5 juta): inilah titik tetap iterasi. Tabungan di bawah 2,5 juta lama-kelamaan berkurang meskipun tidak ada
+% penarikan; tabungan di atas 2,5 juta bertambah. Jawaban soal notebook "tabungan minimal agar tidak habis": 2,5
+% juta untuk bunga dan biaya tersebut.
+%
+% 9.3 Barisan Fibonacci
+%
+% xₙ = xₙ₋₁ + xₙ₋₂, x₁ = 1, x₂ = 1
+>sequence("x[n-1]+x[n-2]",[1,1],15)
+>$'(1+sqrt(5))/2=float((1+sqrt(5))/2)
+>plot2d(sequence("x[n-1]+x[n-2]",[1,1],250)^(1/(1:250))):
+>x=ones(500); for k=3 to 500; x[k]=x[k-1]+x[k-2]; end;
+>sequence("sum(x)",1,10)
+% [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610]
+%
+% (√5 + 1)/2 = 1.618033988749895
+%
+% [1, 1, 2, 4, 8, 16, 32, 64, 128, 256]
+ %image% EMT4Kalkulus-047.png
+% Penjelasan hasil: Akar pangkat ke-n dari suku ke-n Fibonacci konvergen ke bilangan emas $\varphi = \left( 1 +
+% \sqrt{}5 \right)/2 \approx 1,618$(grafik naik dari 1 dan mendatar di 1,618). Barisan yang sama dapat
+% dihasilkan dengan loop. Pada sequence("sum(x)",1,10), tiap suku adalah jumlah semua suku sebelumnya sehingga
+% suku ke-n sama dengan2^(n − 2) untuk n ≥ 2.
+%
+% 9.4 Barisan vektor dan matriks
+%
+% xₙ = A ⋅ xₙ₋₁, A = [11; 12]
+>A=[1,1;1,2]; function suku(x,n) := A.x[,n-1]
+>sequence("suku",[1;1],6)
+>sequence("matrixpower(A,n).[1;1]",1,6)
+% 1 2 5 13 34 89
+%
+% 1 3 8 21 55 144
+%
+% 1 5 13 34 89 233
+%
+% 1 8 21 55 144 377
+%
+% Penjelasan hasil: Setiap suku adalah vektor 2 x 1. Hasil kedua memakai perpangkatan matriks xₙ = A^(n − 1)x₁
+% (lebih cepat, hanya ≈ log₂ n perkalian matriks) dan menghasilkan baris yang sama bergeser satu suku: komponen-
+% komponennya adalah bilangan Fibonacci berindeks ganjil dan genap.
+%
+% 9.5 Spiral Theodorus
+%
+% Spiral Theodorus (spiral segitiga siku-siku) dapat digambar secara rekursif dengan
+%
+% $$xₙ = \left( 1 + i/\sqrt{}(n - 1) \right)xₙ₋₁,x₁ = 1$$
+>function g(n) := 1+I/sqrt(n)
+>x=sequence("g(n-1)*x[n-1]",1,17); plot2d(x,r=3.5); textbox(latex("Spiral\ Theodorus"),0.4):
+>for i=1:cols(x); plot2d([0,x[i]],>add); end:
+>function gstep (v) ...
+% $w=[-v[2];v[1]];
+%
+% $return v+w/norm(w);
+%
+% $endfunction
+>x=iterate("gstep",[1;0],16); plot2d(x[1],x[2],r=3.5,>points):
+ %image% EMT4Kalkulus-048.png
+ %image% EMT4Kalkulus-049.png
+ %image% EMT4Kalkulus-050.png
+ %image% EMT4Kalkulus-051.png
+% Penjelasan hasil: Setiap kali, titik baru diperoleh dari titik sebelumnya dengan menambah vektor tegak lurus
+% yang panjangnya 1; akibatnya sisi miring segitiga ke-n adalah √n (gambar pertama menampilkan rujukan 1, √2,
+% √3, ..., √17). Titik 0 dihubungkan dengan titik-titik kompleks sehingga terbentuk 16 segitiga siku-siku
+% berpusat di asal. Versi vektor (gstep) menghasilkan titik yang sama tanpa bilangan kompleks.
+%
+% 9.6 Kekonvergenan
+%
+% Terkadang kita ingin melakukan iterasi sampai konvergen. Apabila iterasi tidak konvergen setelah ditunggu
+% lama, tekan [ESC].
+>iterate("cos(x)",1) // iterasi x(n+1)=cos(x(n)), dengan x(0)=1.
+>hasil := iterate("cos(x)",~1,2~) //iterasi pada interval awal (1, 2)
+>h=expand(hasil,100), cos(h) << h
+% 0.739085133216
+%
+% ~0.739085133211,0.7390851332133~
+%
+% ~0.73908513309,0.73908513333~
+%
+% 1
+%
+% Penjelasan hasil: Iterasi xₙ₊₁ = cos xₙ konvergen ke penyelesaian x = cos x yaitu x ≈ 0,739085133216 (titik
+% tetap fungsi cosinus). Iterasi interval menghasilkan interval sangat sempit yang memuat akar; "cos(h) << h"
+% bernilai 1 (benar) yang menunjukkan cos(h) berada di dalam h, yakni h memuat akar.
+>function f(x) := (x+2/x)/2
+>iterate("f",2), sqrt(2)
+>iterate("f",2,5)
+>niterate("f",~1,2~,5)
+>function s(x) := ieval("(x+2/x)/2",x,10)
+>iterate("s",~1,2~)
+% 1.41421356237
+%
+% 1.41421356237
+%
+% [2, 1.5, 1.41667, 1.41422, 1.41421, 1.41421]
+%
+% [ ~1,2~, ~1,2~, ~1,2~, ~1,2~, ~1,2~, ~1,2~ ]
+%
+% ~1.41421356236,1.41421356239~
+%
+% Penjelasan hasil: f(x) = (x + 2/x)/2 adalah iterasi Newton untuk x² = 2 (metode Babilonia); konvergen
+% kuadratik ke √2 = 1,41421356237 hanya dalam 5 iterasi. Iterasi interval langsung ke interval awal tidak
+% menyempit karena aritmetika interval terlalu longgar; dengan ieval (membagi interval menjadi 10 bagian)
+% diperoleh interval sempit ~1,41421356236; 1,41421356239~ yang memuat √2.
+>function g(x) := [(x[1]+x[2])/2;sqrt(x[1]*x[2])]
+>iterate("g",[1;5])
+>iterate("g",[1;5],4)
+>iterate("g",[~1~;~5~],4)
+% 2.60401
+%
+% 2.60401
+%
+% 1 3 2.61803 2.60403 2.60401
+%
+% 5 2.23607 2.59002 2.60399 2.60401
+%
+% Interval 2 x 5 matrix ...
+%
+% Penjelasan hasil: Iterasi $(a,b) \rightarrow \left( (a + b)/2,\sqrt{}(ab) \right)$(rata-rata aritmetika dan
+% geometri) konvergen sangat cepat ke rata-rata aritmetika-geometri (AGM) dari 1 dan 5, yaitu 2,60401 (empat
+% iterasi sudah mencapai 5 angka). Iterasi pada interval tetap stabil tetapi tidak mengungkap bahwa limitnya
+% berada pada nilai tertentu.
+>iterate("sqrt(x)",2,10)
+>steffenson("sqrt(x)",2,10)
+% [2, 1.41421, 1.18921, 1.09051, 1.04427, 1.0219, 1.01089, 1.00543, 1.00271, 1.00135, 1.00068]
+%
+% [1.04888, 1.00028, 1, 1]
+%
+% Penjelasan hasil: Iterasi xₙ₊₁ = √xₙ konvergen ke 1 tetapi sangat lambat (galatnya hanya separuh pada tiap
+% langkah; setelah 10 langkah masih 1,00068). Percepatan Steffensen mempercepat: hanya 3 langkah sudah
+% menghasilkan 1.
+%
+% 9.7 Iterasi dengan loop
+>x=2; repeat x=(x+2/x)/2; until x^2~=2; end; x,
+>v=[1]; for i=2 to 8; v=v|(v[i-1]*i); end; v,
+>v=ones(1,100); for i=2 to cols(v); v[i]=v[i-1]*i; end; ...
+>plot2d(v,logplot=1); textbox(latex(&log(n)),x=0.5):
+>A =[0.5,0.2;0.7,0.1]; b=[2;2]; ...
+>x=[1;1]; repeat xnew=A.x-b; until all(xnew~=x); x=xnew; end; ...
+>x,
+% 1.41421356237
+%
+% [1, 2, 6, 24, 120, 720, 5040, 40320]
+%
+% -7.09677
+%
+% -7.74194
+ %image% EMT4Kalkulus-052.png
+% Penjelasan hasil: Loop repeat ... until menghitung √2 dengan iterasi Newton sampai x² ≈ 2. Tanda "|"
+% menggabungkan hasil sehingga vektor berisi faktorial 1!, ..., 8! (40320). Plot v dengan logplot=1 (sumbu-y
+% logaritmik) memperlihatkan 100! ≈ 9, 3 × 10¹⁵⁷yang tumbuh superlinear pada skala log. Iterasi terakhir
+% menyelesaikan sistem x = Ax − bdengan titik tetap x = (−7,09677;−7,74194), yaitu(I−A)x =  − b.
+%
+% 9.8 Iterasi di dalam fungsi
+>function map hiter(f$,x0) ...
+% $x=x0;
+%
+% $maxiter=0;
+%
+% $repeat
+%
+% $ xnew=f$(x);
+%
+% $ maxiter=maxiter+1;
+%
+% $ until xnew~=x;
+%
+% $ x=xnew;
+%
+% $end;
+%
+% $return maxiter;
+%
+% $endfunction
+>hiter("(x+2/x)/2",2)
+>x=1.5:0.1:10; hasil=hiter("(x+2/x)/2",x); ...
+> plot2d(x,hasil):
+>hasil[1:10]
+>x[nonzeros(differences(hasil))]
+% 5
+%
+% [4, 5, 5, 5, 5, 5, 6, 6, 6, 6]
+%
+% [1.5, 2, 3.4, 6.6]
+ %image% EMT4Kalkulus-053.png
+% Penjelasan hasil: hiter menghitung banyak iterasi sampai konvergen. Mulai dari 2, diperlukan 5 iterasi. Karena
+% memakai "map", nilai awal dapat berupa vektor: grafik tangga menunjukkan banyak iterasi naik dari 4 sampai 8
+% bila nilai awal makin besar. Banyak iterasi bertambah tepat di nilai awal 1,5, 2, 3,4, dan 6,6.
+>p &= x^3-1; newton &= x-p/diff(p,x); $newton
+>function iterasi(f$,x,n=10) ...
+% $loop 1 to n; x=f$(x); end;
+%
+% $return x;
+%
+% $endfunction
+>r=1.5; x=linspace(-r,r,501); Z=x+I*x'; W=iterasi(newton,Z);
+>z=&solve(p)()
+>C=rgb(max(abs(W-z[1]),1),max(abs(W-z[2]),1),max(abs(W-z[3]),1)); ...
+> plot2d(none,-r,r,-r,r); plotrgb(C):
+% newton = x − (x³ − 1)/(3x²)
+%
+% [ -0.5+0.866025i, -0.5-0.866025i, 1+0i ]
+ %image% EMT4Kalkulus-054.png
+% Penjelasan hasil: Metode Newton pada polinom kompleks p(z) = z³ − 1: iterasiz ← z − (z³−1)/(3z²)dari tiap
+% titik awal pada grid 501 x 501 di bidang kompleks, 10 kali. Tiga akar adalah akar pangkat tiga dari 1: 1 dan
+% −0,5 ± 0,866i. Gambar mewarnai tiap titik awal menurut akar tujuan (merah, hijau, biru): batas daerahnya
+% berbentuk fraktal Newton.
+%
+% 9.9 Iterasi simbolik
+>&powerdisp:true // untuk menampilkan deret pangkat mulai dari suku berpangkat terkecil
+>deret &= makelist(taylor(exp(x),x,0,k),k,1,3); $deret // barisan deret Taylor untuk e^x
+>plot2d("exp(x)",0,3); // plot fungsi aslinya, e^x
+>plot2d(mxm2str("deret"),>add,color=4:6): // plot ketiga deret taylor hampiran
+>$deret[3]
+>plot2d(["exp(x)",&deret[1],&deret[2],&deret[3]],0,3,color=1:4):
+% deret = [1 + x, 1 + x + x²/2, 1 + x + x²/2 + x³/6]
+%
+% 1 + x + x²/2 + x³/6
+ %image% EMT4Kalkulus-055.png
+ %image% EMT4Kalkulus-056.png
+% Penjelasan hasil: makelist menghasilkan barisan ekspresi simbolik: deret Taylor e^(x) berderajat 1, 2, 3.
+% mxm2str mengubahnya menjadi vektor string yang dapat digambar. Pada [0, 3], tiga polinom (T₁ = 1 + x, T₂, T₃)
+% semakin mendekati e^x (kurva hitam): di x = 3, e³ ≈ 20, 09 sedangkan T₁ = 4, T₂ = 8,5, T₃ = 13. Semakin tinggi
+% derajatnya, semakin dekat.
+>$sum(sin(k*x)/k,k,1,5)
+>plot2d(&sum(sin((2*k+1)*x)/(2*k+1),k,0,20),0,2pi):
+>x=linspace(0,2pi,1000); k=1:100; y=sum(sin(k*x')/k)'; plot2d(x,y):
+% sin x + sin(2x)/2 + sin(3x)/3 + sin(4x)/4 + sin(5x)/5
+ %image% EMT4Kalkulus-057.png
+ %image% EMT4Kalkulus-058.png
+% Penjelasan hasil: Jumlah Σsin((2k+1)x)/(2k+1)dengan k = 0 sampai 20 menghampiri gelombang persegi (square
+% wave) bernilai ± π/4 ≈ 0,785, dengan "overshoot" di sekitar loncatan (fenomena Gibbs). Jumlah Σsin(kx)/k (k =
+% 1 sampai 100) menghampiri gelombang gigi gergaji (π − x)/2 pada (0, 2π). Keduanya adalah deret Fourier.
+%
+% 9.10 Tabel fungsi dan deret simbolik
+>mxmtable("diffat(x^x,x=1,n)","n",1,8,frac=1);
+% 1
+%
+% 2
+%
+% 3
+%
+% 8
+%
+% 10
+%
+% 54
+%
+% -42
+%
+% 944
+ %image% EMT4Kalkulus-059.png
+% Penjelasan hasil: mxmtable menampilkan dan menggambar barisan turunan ke-n dari x^(x)di x = 1 untuk n = 1,
+% ..., 8: 1, 2, 3, 8, 10, 54, −42, 944. Turunan pertama x^x (ln x + 1) di x = 1 adalah 1; turunan kedua 2, dan
+% seterusnya. Nilai bergerak tak beraturan sehingga grafiknya berupa titik-titik tersebar.
+>$'sum(k, k, 1, n) = factor(ev(sum(k, k, 1, n),simpsum=true)) // simpsum: menghitung deret secara simbolik
+>$'sum(1/(3^k+k), k, 0, inf) = factor(ev(sum(1/(3^k+k), k, 0, inf),simpsum=true))
+>$'sum(1/x^2, x, 1, inf)= ev(sum(1/x^2, x, 1, inf),simpsum=true)
+>$'sum((-1)^(k-1)/k, k, 1, inf) = factor(ev(sum((-1)^(x-1)/x, x, 1, inf),simpsum=true))
+>$'sum((-1)^k/(2*k-1), k, 1, inf) = factor(ev(sum((-1)^k/(2*k-1), k, 1, inf),simpsum=true))
+>$ev(sum(1/n!, n, 0, inf),simpsum=true)
+% Σ_{k=1}^{n} k = n(n + 1)/2
+%
+% Σ_{k=0}^{∞} 1/(3^k + k) = (tidak dihitung; hasil sama dengan masukan)
+%
+% Σ_{x=1}^{∞} 1/x² = π²/6
+%
+% Σ (−1)^{k−1}/k = (gagal; hasil tidak dihitung)
+%
+% Σ (−1)^k/(2k−1) = (gagal; tidak dihitung)
+%
+% Σ_{n=0}^{∞} 1/n! = (gagal; seharusnya e)
+%
+% Penjelasan hasil: Maxima berhasil menghitung deret aritmetika (rumus Gauss n(n+1)/2) dan deret-p dengan p = 2
+% (Euler: π²/6). Untuk beberapa deret ia gagal (hasil tidak dihitung): Σ 1/(3^k + k), deret harmonik berganti
+% tanda Σ(−1)^(k − 1)/k(nilai sebenarnya ln2), deret Leibniz Σ(−1)^(k)/(2k−1) (nilai sebenarnya −π/4), dan Σ
+% 1/n! (nilai sebenarnya e). Hasil yang benar tersebut dapat dihampiri secara numerik dengan menjumlahkan banyak
+% suku.
+>&assume(abs(x)<1); $'sum(a*x^k, k, 0, inf)=ev(sum(a*x^k, k, 0, inf),simpsum=true), &forget(abs(x)<1);
+>$'sum(x^k/k!,k,0,inf)=ev(sum(x^k/k!,k,0,inf),simpsum=true)
+>$limit(sum(x^k/k!,k,0,n),n,inf)
+>function d(n) &= sum(1/(k^2-k),k,2,n); $'d(n)=d(n)
+>$d(10)=ev(d(10),simpsum=true)
+>$d(100)=ev(d(100),simpsum=true)
+% a Σ x^k = a/(1 − x) (dengan asumsi |x| < 1)
+%
+% Σ x^k/k! = (tidak dihitung)
+%
+% lim_{n→∞} Σ_{k=0}^{n} x^k/k! = (tidak dihitung)
+%
+% d(n) = Σ_{k=2}^{n} 1/(k² − k)
+%
+% d(10) = 9/10
+%
+% d(100) = 99/100
+%
+% Penjelasan hasil: Deret geometri tak hingga a ⋅ Σxᵏ = a/(1−x)hanya berlaku bila |x| < 1 sehingga perlu asumsi.
+% Deret e^x = Σ x^k/k! tidak dihitung Maxima. Deret teleskopik Σ_(k = 2)^(n)1/(k²−k) = Σ(1/(k−1)−1/k) = 1 − 1/n,
+% sehingga d(10) = 9/10, d(100) = 99/100 dan limitnya 1 (untuk n → ∞).
+%
+% 9.11 Latihan barisan dan deret
+%
+% Soal S1: barisan yang konvergen ke e
+%
+% % latex: Hitung beberapa suku barisan $a_n=\left(1+\tfrac1n\right)^n$ dan tentukan limitnya.
+>n=[1,10,100,1000,10^6]; (1+1/n)^n
+% [2, 2.59374, 2.70481, 2.71692, 2.71828]
+%
+% Penjelasan hasil: Suku-sukunya naik dan mendekati e ≈ 2,7182818 (barisan naik dan terbatas atas oleh 3,
+% sehingga konvergen). Pada n = 10⁶ hasilnya 2,71828 sampai lima angka.
+%
+% Soal S2: deret geometri
+%
+% % latex: Tentukan jumlah $\sum_{k=0}^{\infty}\left(\tfrac12\right)^k$ dan gambarlah jumlah parsialnya.
+>cumsum(0.5^(0:14))
+>$'sum((1/2)^k,k,0,inf)=ev(sum((1/2)^k,k,0,inf),simpsum=true)
+% [1, 1.5, 1.75, 1.875, 1.9375, ... , 1.99994]
+%
+% Σ (1/2)^k = 2
+ %image% EMT4Kalkulus-060.png
+% Penjelasan hasil: Rasior = 1/2, |r| < 1, sehingga jumlah deret = 1/(1−1/2) = 2. Jumlah parsial Sₙ = 2 − (1/2)ⁿ
+% mendekati 2 dari bawah (1; 1,5; 1,75; 1,875; ...), seperti tampak pada grafik yang mendatar di 2.
+%
+% Soal S3: deret harmonik divergen
+%
+% % latex: Tunjukkan bahwa deret harmonik $\sum 1/k$ divergen: hitung $H_n$ untuk $n=1000$.
+>H=cumsum(1/(1:1000)); H[1000]
+>log(1000)+0.5772156649
+% 7.48547086055
+%
+% 7.48547086055
+%
+% Penjelasan hasil: Jumlah parsial H₁₀₀₀ = 7,4855 dan H_n ≈ ln n + γ (γ ≈ 0,5772, konstanta Euler–Mascheroni).
+% Karena lnn → ∞,H_n tak terbatas (divergen), meskipun suku 1/k → 0. Grafik H_n naik lambat tanpa batas.
+% (Catatan: ln 1000 + γ = 7,4855; nilai yang tampak sama karena galat O(1/2n) = 0,0005.)
+ %image% EMT4Kalkulus-061.png
+% Soal S4: deret Taylor sin x
+%
+% % latex: $\sin x=x-\tfrac{x^3}{6}+\tfrac{x^5}{120}-\tfrac{x^7}{5040}+\cdots$. Gambarlah pendekatan Taylor orde
+% 1, 3, 5, 7.
+>$taylor(sin(x),x,0,7)
+>plot2d(["sin(x)","x","x-x^3/6","x-x^3/6+x^5/120","x-x^3/6+x^5/120-x^7/5040"],-2*pi,2*pi,-2,2):
+% sin x ≈ x − x³/6 + x⁵/120 − x⁷/5040
+ %image% EMT4Kalkulus-062.png
+% Penjelasan hasil: Polinom Taylor hanya cocok dengan sin x di sekitar x = 0. Semakin tinggi derajatnya, semakin
+% lebar selang yang berimpit: T₇ hampir berimpit dengan sin x sampai |x| ≈ 3,5, sedangkan T₁ = x hanya cocok
+% untuk |x| kecil. Di luar selang itu polinom menyimpang ke  ± ∞.
+%
+% % latex: Cari akar $x^3-x-2=0$ dengan iterasi Newton $x_{n+1}=x_n-\dfrac{x_n^3-x_n-2}{3x_n^2-1}$, $x_0=1{,}5$.
+>function nw(x) := x-(x^3-x-2)/(3*x^2-1)
+>iterate("nw",1.5,5)
+>solve("x^3-x-2",1.5)
+% [1.5, 1.52174, 1.52138, 1.52138, 1.52138, 1.52138]
+%
+% 1.52137970680
+%
+% Penjelasan hasil: Iterasi Newton konvergen cepat (kuadratik): 1,5 → 1,52174 → 1,521380 → 1,5213797068 (sudah
+% stabil pada 10 angka setelah 3 langkah). Akarnya x ≈ 1,5213797068, sama dengan hasil solve.
+%
+% 10. Deret Taylor
+%
+% Deret Taylor suatu fungsi f yang diferensiabel sampai tak hingga di sekitar x = a adalah
+%
+% f(x) = Σ_(k = 0)^(∞)f^((k))(a)(x−a)^(k)/k!
+%
+% Jika a = 0 deretnya disebut deret Maclaurin. Contoh yang penting: e^(x) = Σx^(k)/k!, sinx = Σ(−1)^(k)x^(2k + 1
+% )/(2k+1)!, cosx = Σ(−1)^(k)x^(2k)/(2k)!, ln(1+x) = Σ(−1)^(k − 1)x^(k)/k(|x|<1), 1/(1−x) = Σx^(k)(|x|<1).
+>$'e^x =taylor(exp(x),x,0,10) // deret Taylor e^x di sekitar x=0, sampai suku ke-11
+>$'log(x)=taylor(log(x),x,1,10)// deret log(x) di sekitar x=1
+% e^x = 1 + x + x²/2 + x³/6 + x⁴/24 + x⁵/120 + x⁶/720 + x⁷/5040 + x⁸/40320 + x⁹/362880 + x¹⁰/3628800
+%
+% log x = −1 − (x−1)²/2 + (x−1)³/3 − (x−1)⁴/4 + ... − (x−1)^{10}/10 + x
+%
+% Penjelasan hasil: Koefisien e^(x) adalah 1/k! (turunan e^(x) di 0 selalu 1). Untuk ln x di sekitar x = 1:
+% lnx = (x−1) − (x−1)²/2 + (x−1)³/3 − .... Keluaran Maxima menuliskan suku-sukunya sebagai −1 − (x−1)²/2 + ... +
+% x, yaitu suku (x − 1) diperluas menjadi x − 1 dan konstanta −1 dipisah; jumlah (−1) + x = x − 1adalah suku
+% linear. Radius kekonvergenan deret lnx di sekitar 1 adalah 1 (0 < x ≤ 2).
+%
+% 11. Ringkasan
+%
+% Fungsi didefinisikan dengan  : =,&=,&&=,atau sebagai program (kata "map" agar menerima vektor); komposisi
+% f(g(x)) langsung dapat ditulis. Limit, turunan, integral, dan deret eksak dikerjakan Maxima (limit, diff,
+% integrate, taylor, sum); integral numerik dengan integrate("f",a,b) atau romberg. Banyak limit bentuk 0/0
+% diselesaikan dengan faktorisasi atau limit khusus (sinx/x,(1+1/x)^(x),(e^(h)−1)/h).Maxima kadang memerlukan
+% asumsi (&assume) atau trik penyederhanaan. Aplikasi integral tentu: luas di antara kurva, volume benda putar
+% V = π∫f²,panjang kurva $S = \int\sqrt{}(1 + f'²)dx$atau $\int\sqrt{}(x'² + y'²)dt$, dan kurvatur κ. Barisan
+% dan iterasi (iterate, sequence, loop) memungkinkan eksplorasi kekonvergenan, titik tetap, metode Newton, dan
+% fraktal.
+%
