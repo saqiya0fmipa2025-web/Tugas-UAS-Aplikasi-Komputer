@@ -36,3 +36,6 @@ Berikut ini daftar file Markdown hasil pengerjaan tugas aplikasi komputer :
 * [Tugas Apkom 9-10](TugasApkom9-10_SaqiyaNurAzizah_25030630103.md)
 * [Tugas Apkom 11-12](TugasApkom11-12_SaqiyaNurAzizah_25030630103.md)
 * [Tugas Apkom 13-14](TugasApkom13-14_SaqiyaNurAzizah_25030630103.md)
+
+Berikut ini daftar images hasil tugas aplikasi komputer:
+* [Tugas Apkom_images](Images.zip)
